@@ -1,0 +1,894 @@
+
+const home = {
+  "featured": [
+    "tarkin-rewards",
+    "stumble-cars",
+    "grhs3d",
+    "rolling-adventure",
+    "build-launcher",
+    "bigquery",
+    "coliseum",
+    "playverse",
+    "rumble-racers"
+  ],
+  "hero": [
+    [
+      "tarkin-rewards",
+      "Backend y SDK"
+    ],
+    [
+      "grhs3d",
+      "Visualización 3D"
+    ],
+    [
+      "stumble-cars",
+      "Multijugador"
+    ],
+    [
+      "build-launcher",
+      "Automatización"
+    ],
+    [
+      "bigquery",
+      "Análisis de datos"
+    ],
+    [
+      "rolling-adventure",
+      "Diseño de niveles"
+    ],
+    [
+      "coliseum",
+      "Liderazgo técnico",
+      "coliseum-android"
+    ]
+  ],
+  "lab": [
+    "bote-blender",
+    "fravity",
+    "soldier",
+    "gelatin"
+  ]
+};
+
+const sourceStudies = [
+  {
+    "id": "bote-blender",
+    "name": "Bote",
+    "tags": "Blender · Render 3D",
+    "clip": "blender",
+    "ratio": "9/16",
+    "desc": "Un bote de papel recorre un arroyo. Trabajé la cámara, la iluminación y la estela para que se perciba el movimiento del agua."
+  },
+  {
+    "id": "fravity",
+    "name": "Fravity",
+    "tags": "Unity · Jugabilidad",
+    "clip": "fravity",
+    "ratio": "16/9",
+    "desc": "Un juego de plataformas en el que cambiar de dirección en el momento justo permite sortear los obstáculos. Diseñé los niveles y trabajé en la programación y los gráficos."
+  },
+  {
+    "id": "soldier",
+    "name": "Soldier",
+    "tags": "Prototipo · Vista cenital",
+    "clip": "soldier",
+    "ratio": "1056/478",
+    "desc": "Prototipo jugable con cámara cenital y controles táctiles para desplazarse por el escenario."
+  },
+  {
+    "id": "gelatin",
+    "name": "Gelatin",
+    "tags": "Unity · Android",
+    "image": "gelatin.png",
+    "ratio": "9/20",
+    "desc": "Adapté el método de Soft Matter a Unity y optimicé la simulación para móviles Android de gama media-baja.",
+    "link": [
+      "Soft Matter · @scottstts",
+      "https://github.com/scottstts/Jelly-Baby/blob/e706e08009ab14742c083ad6dc8badefbe1ac9c8/refs/jelly-webgpu.html"
+    ]
+  }
+];
+
+const sourceProjects = [
+  {
+    "id": "tarkin-rewards",
+    "name": "Tarkin Rewards",
+    "studio": "Tarkin Studios",
+    "skill": "Plataforma web · Backend · SDK",
+    "tech": "TypeScript · Node.js · Firebase · Unity · C#",
+    "cover": "media/tarkin-rewards/portada.png",
+    "media": [
+      "media/tarkin-rewards/01.png",
+      "media/tarkin-rewards/02.png",
+      "media/tarkin-rewards/03.png",
+      "media/tarkin-rewards/04.png",
+      "media/tarkin-rewards/05.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.leaploot&hl=es&gl=ES",
+    "desc": "Un jugador completa un reto en un juego y consulta su saldo en otra aplicación. La cuenta, los retos y las recompensas tienen que mantenerse sincronizados entre ambos.",
+    "role": "Desarrollé servicios compartidos, herramientas web de administración y el SDK de Unity que permite a los juegos integrar la plataforma.",
+    "videos": [],
+    "job": "kimia",
+    "tags": [
+      "Backend",
+      "Web",
+      "SDK",
+      "Herramientas"
+    ],
+    "art": "sistema",
+    "flow": [
+      "SDK de Unity",
+      "API de recompensas",
+      "App y panel web"
+    ],
+    "illustration": "media/ilustraciones/sistema.png"
+  },
+  {
+    "id": "stumble-cars",
+    "name": "Stumble Cars",
+    "studio": "Tarkin Studios",
+    "skill": "Multijugador · Cliente y servidor",
+    "tech": "Unity · C# · Photon Quantum · TypeScript · Node.js",
+    "cover": "media/stumble-cars/portada.jpg",
+    "media": [
+      "media/stumble-cars/portada.jpg",
+      "media/stumble-cars/02.png",
+      "media/stumble-cars/03.png",
+      "media/stumble-cars/04.png",
+      "media/stumble-cars/05.png",
+      "media/stumble-cars/06.jpg",
+      "media/stumble-cars/07.jpg",
+      "media/stumble-cars/08.jpg",
+      "media/stumble-cars/09.png",
+      "media/stumble-cars/10.png",
+      "media/stumble-cars/11.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.stumble.cars.multiplayer.race&hl=es&gl=ES",
+    "desc": "Una carrera empieza antes de que se mueva el primer coche. Hay que reunir a los jugadores, preparar la sesión y acordar cómo se simulará cada choque.",
+    "role": "Lideré el desarrollo técnico del juego. Trabajé en el cliente de Unity, el emparejamiento, la integración de Photon Quantum y los servicios de partidas y torneos. También participé en la publicación para Android e iOS.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:29",
+        "url": "https://www.youtube.com/watch?v=RviYn4ivfS0"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos",
+      "Backend",
+      "3D"
+    ],
+    "flow": [
+      "Cliente en Unity",
+      "Emparejamiento",
+      "Partidas y torneos"
+    ]
+  },
+  {
+    "id": "grhs3d",
+    "name": "GRHS3D",
+    "studio": "Vertex",
+    "skill": "Visualización 3D · Gestión de recursos",
+    "tech": "Unity · PHP · PostgreSQL",
+    "cover": "media/grhs3d/portada.png",
+    "media": [
+      "media/grhs3d/portada.png",
+      "media/grhs3d/02.png"
+    ],
+    "source": null,
+    "desc": "Para encontrar un recurso dentro de un edificio, se puede partir del espacio donde está ubicado. GRHS3D permite explorar ese espacio y consultar los datos asociados.",
+    "role": "Trabajé en la integración de la vista 3D de Unity con los servicios PHP y la información almacenada en PostgreSQL.",
+    "videos": [],
+    "job": "vertex",
+    "tags": [
+      "3D",
+      "Backend",
+      "Herramientas"
+    ],
+    "art": "espacio",
+    "flow": [
+      "Vista 3D en Unity",
+      "Servicios PHP",
+      "PostgreSQL"
+    ],
+    "illustration": "media/ilustraciones/espacio.png"
+  },
+  {
+    "id": "rolling-adventure",
+    "name": "Rolling Adventure",
+    "studio": "Jumit Games",
+    "skill": "Diseño de niveles · Programación",
+    "tech": "Unity · C# · PC y consola",
+    "cover": "media/rolling-adventure/portada.jpg",
+    "media": [
+      "media/rolling-adventure/portada.jpg",
+      "media/rolling-adventure/02.jpg",
+      "media/rolling-adventure/03.jpg",
+      "media/rolling-adventure/04.jpg",
+      "media/rolling-adventure/05.jpg",
+      "media/rolling-adventure/06.jpg",
+      "media/rolling-adventure/07.jpg",
+      "media/rolling-adventure/08.jpg",
+      "media/rolling-adventure/09.jpg",
+      "media/rolling-adventure/10.jpg",
+      "media/rolling-adventure/11.jpg"
+    ],
+    "source": "https://store.steampowered.com/app/1362650/Rolling_Adventure/",
+    "desc": "En Rolling Adventure, el personaje de un juego de plataformas es un coche. El salto empieza en la rampa anterior, cuando el jugador decide cuánto acelerar.",
+    "role": "Cofundé Jumit Games y participé en la idea original, el diseño de niveles, la arquitectura y la programación. El juego se publicó en Steam en agosto de 2021. Allí figuro en los créditos de diseño y desarrollo.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:15",
+        "url": "https://www.youtube.com/watch?v=VCCDd5rd0e4"
+      },
+      {
+        "title": "Avance",
+        "duration": "0:31",
+        "url": "https://www.youtube.com/watch?v=UAnlwJIpgco"
+      },
+      {
+        "title": "Recorrido de un nivel",
+        "duration": "0:45",
+        "url": "https://www.youtube.com/watch?v=tYo9YbJoiQ8"
+      },
+      {
+        "title": "Avance de Halloween",
+        "duration": "0:16",
+        "url": "https://www.youtube.com/watch?v=O2eWj1fkTeQ"
+      },
+      {
+        "title": "Partida en Parsec",
+        "duration": "50:44",
+        "url": "https://www.youtube.com/watch?v=sm0bkQVd65A"
+      }
+    ],
+    "job": "jumit",
+    "tags": [
+      "Videojuegos",
+      "3D"
+    ],
+    "clips": [
+      [
+        "rolling-adventure",
+        "Partida"
+      ],
+      [
+        "avance",
+        "Avance"
+      ]
+    ]
+  },
+  {
+    "id": "build-launcher",
+    "name": "Build Launcher",
+    "skill": "Escritorio · Automatización móvil",
+    "tech": "C# · .NET · WPF · Git · Bitbucket Pipelines",
+    "tags": [
+      "Herramientas",
+      "Automatización"
+    ],
+    "art": "build",
+    "desc": "Una aplicación de Windows permite solicitar compilaciones de Android e iOS y seguir su paso por una cola compartida.",
+    "role": "El proceso coordina la cola en Git con los equipos de compilación. Gradle y Xcode generan las versiones móviles y las validaciones preparan la entrega a Google Play y App Store Connect.",
+    "flow": [
+      "Solicitud en Windows",
+      "Cola en Git",
+      "Compilación y entrega"
+    ],
+    "studio": "Herramienta interna",
+    "job": null,
+    "media": [],
+    "videos": [],
+    "source": null,
+    "illustration": "media/ilustraciones/build.png"
+  },
+  {
+    "id": "bigquery",
+    "name": "Analítica de producto",
+    "skill": "Datos · Retención y cohortes",
+    "tech": "BigQuery · SQL · Python · SQLite",
+    "tags": [
+      "Datos",
+      "Herramientas",
+      "Automatización"
+    ],
+    "art": "datos",
+    "desc": "¿Cuántas personas vuelven a una aplicación después del primer día? Esta herramienta agrupa a los usuarios según su fecha de incorporación para comparar cómo evoluciona la retención.",
+    "role": "Las consultas en BigQuery calculan la retención y los ingresos por cohorte. Antes de extraer datos se estima el coste de la consulta. Los resultados se guardan en local para reutilizarlos en otros análisis.",
+    "flow": [
+      "Consultas SQL",
+      "Extracción con Python",
+      "Análisis por cohortes"
+    ],
+    "studio": "Herramienta interna",
+    "job": null,
+    "media": [],
+    "videos": [],
+    "source": null,
+    "illustration": "media/ilustraciones/datos.png"
+  },
+  {
+    "id": "coliseum",
+    "name": "Coliseum",
+    "studio": "Vertex · ICAIC",
+    "skill": "Liderazgo técnico · Multijugador",
+    "tech": "Unity · C# · Android y escritorio",
+    "cover": "media/coliseum/logo.jpg",
+    "media": [
+      "media/coliseum/logo.jpg",
+      "media/coliseum/gladius.jpg",
+      "media/coliseum/portada.png",
+      "media/coliseum/02.png",
+      "media/coliseum/03.png",
+      "media/coliseum/04.png",
+      "media/coliseum/05.png"
+    ],
+    "source": "https://www.videojuegoscuba.org/productos/vertex-icaic-coliseum/",
+    "desc": "Un mismo personaje puede defender una base en equipo, competir contra todos o avanzar en una campaña cooperativa por red local. Cada modo tiene sus propias reglas de victoria.",
+    "role": "Lideré el desarrollo y la arquitectura del juego en Vertex. Trabajé en los modos multijugador, con combate en tiempo real, progresión de personajes y clasificación.",
+    "videos": [
+      {
+        "title": "Reportaje · Canal Habana",
+        "url": "https://www.youtube.com/watch?v=5SZjMeH6aRk"
+      },
+      {
+        "title": "Vídeo · Javier Cordovés",
+        "url": "https://www.youtube.com/watch?v=qT3-nVHgwNg"
+      }
+    ],
+    "job": "vertex",
+    "tags": [
+      "Videojuegos",
+      "3D"
+    ],
+    "clips": [
+      [
+        "coliseum-spot",
+        "Anuncio"
+      ],
+      [
+        "coliseum-android",
+        "Partida"
+      ]
+    ]
+  },
+  {
+    "id": "playverse",
+    "name": "Playverse",
+    "studio": "Tarkin Studios",
+    "skill": "Mundo virtual · Minijuegos",
+    "tech": "TypeScript · Decentraland",
+    "cover": "media/playverse/portada.png",
+    "media": [
+      "media/playverse/portada.png",
+      "media/playverse/02.png"
+    ],
+    "source": null,
+    "desc": "Una experiencia de minijuegos en Decentraland con una clasificación compartida.",
+    "role": "Desarrollé el cliente y el servidor en TypeScript y trabajé en la integración de las puntuaciones.",
+    "videos": [],
+    "job": "kimia",
+    "tags": [
+      "Web",
+      "Backend",
+      "3D",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "rumble-racers",
+    "name": "Rumble Racers",
+    "studio": "Tarkin Studios",
+    "skill": "Conducción 3D · Tráfico",
+    "tech": "Unity · Móvil",
+    "cover": "media/rumble-racers/portada.png",
+    "media": [
+      "media/rumble-racers/01.png",
+      "media/rumble-racers/02.jpg",
+      "media/rumble-racers/03.jpg",
+      "media/rumble-racers/04.jpg",
+      "media/rumble-racers/05.jpg",
+      "media/rumble-racers/06.jpg",
+      "media/rumble-racers/07.jpg",
+      "media/rumble-racers/08.jpg"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.rumble_racers&hl=es&gl=ES",
+    "desc": "La ciudad combina tráfico, rivales, saltos y misiones. El garaje permite cambiar de vehículo antes de salir a conducir.",
+    "role": "Trabajé en el control de los coches, los efectos de conducción y la lógica de tráfico. También en el montaje de escenarios por zonas, en función de la posición del jugador.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:29",
+        "url": "https://www.youtube.com/watch?v=6Xu-N3c_yno"
+      },
+      {
+        "title": "Segundo tráiler",
+        "duration": "0:31",
+        "url": "https://www.youtube.com/watch?v=GweXDDb3hQA"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos",
+      "3D"
+    ]
+  },
+  {
+    "id": "ultimate-distance-challenge",
+    "name": "Ultimate Distance Challenge!",
+    "studio": "Tarkin Studios · Real Madrid",
+    "skill": "Juego web · Competiciones",
+    "tech": "Web · Clasificación",
+    "cover": "media/ultimate-distance-challenge/portada.png",
+    "media": [
+      "media/ultimate-distance-challenge/portada.png",
+      "media/ultimate-distance-challenge/02.png",
+      "media/ultimate-distance-challenge/03.png"
+    ],
+    "source": null,
+    "desc": "En este juego de fútbol, cada intento aporta una distancia a la clasificación de la competición.",
+    "role": "Adapté la mecánica de Flying Santa al fútbol y trabajé en el calendario de competiciones y el sistema de clasificación.",
+    "videos": [],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos",
+      "Web",
+      "Backend"
+    ]
+  },
+  {
+    "id": "motor-blaze",
+    "name": "Motor Blaze",
+    "studio": "Independiente",
+    "skill": "Multijugador · Aventura",
+    "tech": "Juego independiente",
+    "cover": "media/motor-blaze/partida.png",
+    "media": [
+      "media/motor-blaze/partida.png",
+      "media/motor-blaze/portada.png",
+      "media/motor-blaze/02.png",
+      "media/motor-blaze/03.png"
+    ],
+    "source": null,
+    "desc": "Carreras en circuitos luminosos, con una modalidad para competir y otra para recorrer los niveles en solitario.",
+    "role": "Desarrollé el multijugador y una aventura individual de 18 niveles. Es uno de mis trabajos independientes anteriores.",
+    "videos": [],
+    "job": "indie",
+    "tags": [
+      "Videojuegos"
+    ],
+    "clips": [
+      [
+        "motor-blaze",
+        "Partida"
+      ]
+    ]
+  },
+  {
+    "id": "arrow-path",
+    "name": "Arrow Path",
+    "studio": "Tarkin Studios",
+    "skill": "Generación de niveles",
+    "tech": "Unity · Móvil",
+    "cover": "media/arrow-path/portada.png",
+    "media": [
+      "media/arrow-path/01.png",
+      "media/arrow-path/02.png",
+      "media/arrow-path/03.png",
+      "media/arrow-path/04.png",
+      "media/arrow-path/05.png",
+      "media/arrow-path/06.png",
+      "media/arrow-path/07.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.arrowpuzzle&hl=es&gl=ES",
+    "desc": "Cada flecha tiene una dirección de salida y otras piezas pueden bloquearle el paso. La silueta del tablero condiciona el orden en que se pueden liberar.",
+    "role": "Trabajé en la generación de niveles a partir de imágenes, el cálculo de regiones y contornos, y los estados de bloqueo y liberación de cada pieza.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:40",
+        "url": "https://www.youtube.com/watch?v=JShsUqiHeaQ"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "rock-block-saga",
+    "name": "Rock Block Saga",
+    "studio": "Tarkin Studios",
+    "skill": "Lógica de tablero · Puntuación",
+    "tech": "Unity · Móvil",
+    "cover": "media/rock-block-saga/portada.png",
+    "media": [
+      "media/rock-block-saga/01.png",
+      "media/rock-block-saga/02.png",
+      "media/rock-block-saga/03.png",
+      "media/rock-block-saga/04.png",
+      "media/rock-block-saga/05.png",
+      "media/rock-block-saga/06.png",
+      "media/rock-block-saga/07.png",
+      "media/rock-block-saga/08.png",
+      "media/rock-block-saga/09.png",
+      "media/rock-block-saga/10.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.loop&hl=es&gl=ES",
+    "desc": "Las piezas disponibles determinan si el jugador podrá completar una línea o tendrá que reservar espacio para la siguiente jugada.",
+    "role": "Trabajé en el cálculo de colocaciones, la selección de piezas según el estado del tablero y los sistemas de puntuación y combos.",
+    "videos": [
+      {
+        "title": "Piezas y esculturas",
+        "duration": "0:21",
+        "url": "https://www.youtube.com/watch?v=rIVnF7QhDDQ"
+      },
+      {
+        "title": "Tráiler",
+        "duration": "0:20",
+        "url": "https://www.youtube.com/watch?v=R3YNJopRrRA"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "mahjong-triple-zen",
+    "name": "Mahjong Triple Zen",
+    "studio": "Tarkin Studios",
+    "skill": "Editor de niveles · Puzles",
+    "tech": "Unity · Móvil",
+    "cover": "media/mahjong-triple-zen/portada.png",
+    "media": [
+      "media/mahjong-triple-zen/01.png",
+      "media/mahjong-triple-zen/02.png",
+      "media/mahjong-triple-zen/03.png",
+      "media/mahjong-triple-zen/04.png",
+      "media/mahjong-triple-zen/05.png",
+      "media/mahjong-triple-zen/06.png",
+      "media/mahjong-triple-zen/07.png",
+      "media/mahjong-triple-zen/08.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.mahjongtriplezen&hl=es&gl=ES",
+    "desc": "Al retirar una ficha se descubren otras. Las piezas seleccionadas se acumulan en una bandeja con espacio limitado.",
+    "role": "Trabajé en las dependencias entre capas, el editor de tableros y la gestión de la bandeja.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:20",
+        "url": "https://www.youtube.com/watch?v=rZW8DlqxOGE"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos",
+      "Herramientas"
+    ]
+  },
+  {
+    "id": "word-quest",
+    "name": "Word Quest",
+    "studio": "Tarkin Studios",
+    "skill": "Crucigramas · Interacción",
+    "tech": "Unity · Móvil",
+    "cover": "media/word-quest/portada.png",
+    "media": [
+      "media/word-quest/01.png",
+      "media/word-quest/02.png",
+      "media/word-quest/03.png",
+      "media/word-quest/04.png",
+      "media/word-quest/05.png",
+      "media/word-quest/06.png",
+      "media/word-quest/07.png",
+      "media/word-quest/08.png",
+      "media/word-quest/09.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.word.quest&hl=es&gl=ES",
+    "desc": "El jugador une letras con el dedo para resolver un crucigrama. Una palabra válida puede completar el tablero o contar como palabra extra.",
+    "role": "Desarrollé el selector de letras y trabajé en la generación de crucigramas, la gestión de palabras adicionales y las ayudas.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:30",
+        "url": "https://www.youtube.com/watch?v=UQPv1Tkr8nA"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "fruit-match-fusion",
+    "name": "Fruit Match Fusion",
+    "studio": "Tarkin Studios",
+    "skill": "Generación de tableros",
+    "tech": "Unity · Móvil",
+    "cover": "media/fruit-match-fusion/portada.png",
+    "media": [
+      "media/fruit-match-fusion/01.png",
+      "media/fruit-match-fusion/02.png",
+      "media/fruit-match-fusion/03.png",
+      "media/fruit-match-fusion/04.png",
+      "media/fruit-match-fusion/05.png",
+      "media/fruit-match-fusion/06.png",
+      "media/fruit-match-fusion/07.png",
+      "media/fruit-match-fusion/08.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.fruitmatchfusion&hl=es&gl=ES",
+    "desc": "Cada selección cambia el conjunto de piezas accesibles. Para comprobar un nivel hay que tener en cuenta el orden de las jugadas y la capacidad de la bandeja.",
+    "role": "Trabajé con una representación tridimensional del tablero y un grafo de dependencias entre piezas para generar y probar soluciones.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:20",
+        "url": "https://www.youtube.com/watch?v=V40C1Sq6vJQ"
+      },
+      {
+        "title": "Tráiler alternativo",
+        "duration": "0:20",
+        "url": "https://www.youtube.com/watch?v=Dx0s_P67B88"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "triple-solitaire-fusion",
+    "name": "Triple Solitaire Fusion",
+    "studio": "Tarkin Studios",
+    "skill": "Cartas · Lógica de niveles",
+    "tech": "Unity · Móvil",
+    "cover": "media/triple-solitaire-fusion/portada.png",
+    "media": [
+      "media/triple-solitaire-fusion/01.png",
+      "media/triple-solitaire-fusion/02.png",
+      "media/triple-solitaire-fusion/03.png",
+      "media/triple-solitaire-fusion/04.png",
+      "media/triple-solitaire-fusion/05.png",
+      "media/triple-solitaire-fusion/06.png",
+      "media/triple-solitaire-fusion/07.png",
+      "media/triple-solitaire-fusion/08.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.triplesolitairefusion&hl=es&gl=ES",
+    "desc": "El jugador forma tríos de cartas mientras descubre nuevas opciones en las capas inferiores.",
+    "role": "Trabajé en la configuración de tríos compatibles, la representación del mazo y del tablero, y la ejecución de soluciones para comprobar los niveles.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:22",
+        "url": "https://www.youtube.com/watch?v=DvfY0IKZ5zE"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "relax-tap-puzzle",
+    "name": "Relax Tap Puzzle",
+    "studio": "Tarkin Studios",
+    "skill": "Puzles · Procesamiento de imágenes",
+    "tech": "Unity · Móvil",
+    "cover": "media/relax-tap-puzzle/portada.png",
+    "media": [
+      "media/relax-tap-puzzle/01.png",
+      "media/relax-tap-puzzle/02.png",
+      "media/relax-tap-puzzle/03.png",
+      "media/relax-tap-puzzle/04.png",
+      "media/relax-tap-puzzle/05.png",
+      "media/relax-tap-puzzle/06.png",
+      "media/relax-tap-puzzle/07.png",
+      "media/relax-tap-puzzle/08.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.relaxtappuzzle&hl=es&gl=ES",
+    "desc": "Una ilustración se convierte en un puzle de piezas orientadas. Los huecos, los bordes y la densidad de la imagen cambian el recorrido.",
+    "role": "Trabajé en la transformación de imágenes en cuadrículas, en la detección de regiones contiguas y en la interacción con las piezas bloqueadas.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:21",
+        "url": "https://www.youtube.com/watch?v=pOLQd-UN_QE"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "word-search",
+    "name": "Word Search Puzzle Hunt",
+    "studio": "Tarkin Studios",
+    "skill": "Generación de palabras",
+    "tech": "Unity · Móvil",
+    "cover": "media/word-search/portada.png",
+    "media": [
+      "media/word-search/01.png",
+      "media/word-search/02.png",
+      "media/word-search/03.png",
+      "media/word-search/04.png",
+      "media/word-search/05.png",
+      "media/word-search/06.png",
+      "media/word-search/07.png",
+      "media/word-search/08.png"
+    ],
+    "source": "https://play.google.com/store/apps/details?id=com.tarkinstudios.game.wordhunter&hl=es&gl=ES",
+    "desc": "La cuadrícula de una sopa de letras tiene que contener las palabras del nivel y reconocer el recorrido que traza el jugador.",
+    "role": "Trabajé en la colocación de palabras, la selección visual de letras y la configuración de grupos temáticos y dificultad.",
+    "videos": [
+      {
+        "title": "Tráiler",
+        "duration": "0:29",
+        "url": "https://www.youtube.com/watch?v=KtUwF-gCHNM"
+      },
+      {
+        "title": "Tráiler alternativo",
+        "duration": "0:38",
+        "url": "https://www.youtube.com/watch?v=y_pLVSuIVK4"
+      }
+    ],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "flying-santa",
+    "name": "Flying Santa",
+    "studio": "Tarkin Studios · Tidart",
+    "skill": "Juego web · Clasificación",
+    "tech": "Web · Servicios de juego",
+    "cover": "media/flying-santa/portada.png",
+    "media": [
+      "media/flying-santa/portada.png",
+      "media/flying-santa/02.png",
+      "media/flying-santa/03.png"
+    ],
+    "source": null,
+    "desc": "Un juego navideño de distancia en el que los jugadores compiten por su mejor marca.",
+    "role": "Trabajé en el juego web, el servidor que registra las puntuaciones y la clasificación. Esta mecánica sirvió de base para Ultimate Distance Challenge!",
+    "videos": [],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos",
+      "Web",
+      "Backend"
+    ]
+  },
+  {
+    "id": "piramide-mental",
+    "name": "La Pirámide Mental",
+    "studio": "Tarkin Studios · Rivendel",
+    "skill": "Videojuego educativo",
+    "tech": "Cliente · Integración de servicios",
+    "cover": "media/piramide-mental/portada.png",
+    "media": [
+      "media/piramide-mental/portada.png",
+      "media/piramide-mental/02.png",
+      "media/piramide-mental/03.png",
+      "media/piramide-mental/04.png",
+      "media/piramide-mental/05.png"
+    ],
+    "source": null,
+    "desc": "Una aventura educativa que combina diálogos, personajes y retos.",
+    "role": "Me ocupé de completar el cliente y conectarlo con el servidor de Rivendel.",
+    "videos": [],
+    "job": "kimia",
+    "tags": [
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "numeric-chaos",
+    "name": "Numeric Chaos",
+    "studio": "Vertex",
+    "skill": "Juego educativo · Diseño",
+    "tech": "Diseño y programación",
+    "cover": "media/numeric-chaos/tablero.png",
+    "media": [
+      "media/numeric-chaos/tablero.png",
+      "media/numeric-chaos/portada.png",
+      "media/numeric-chaos/02.png"
+    ],
+    "source": null,
+    "desc": "Un juego educativo en el que los números forman parte de la interacción.",
+    "role": "Trabajé en el diseño y la implementación de la experiencia en Vertex.",
+    "videos": [],
+    "job": "vertex",
+    "tags": [
+      "Videojuegos"
+    ],
+    "clips": [
+      [
+        "numeric-chaos",
+        "Partida"
+      ]
+    ]
+  },
+  {
+    "id": "just-move-it",
+    "name": "Just Move It",
+    "studio": "Independiente",
+    "skill": "Puzles · Diseño de niveles",
+    "tech": "Juego independiente",
+    "cover": "media/just-move-it/tablero.png",
+    "media": [
+      "media/just-move-it/tablero.png",
+      "media/just-move-it/portada.png",
+      "media/just-move-it/02.png"
+    ],
+    "source": null,
+    "desc": "Un puzle de desplazamiento de piezas sobre una cuadrícula.",
+    "role": "Diseñé niveles y trabajé en la lógica del puzle y el sistema de clasificación.",
+    "videos": [],
+    "job": "indie",
+    "tags": [
+      "Videojuegos"
+    ],
+    "clips": [
+      [
+        "just-move-it",
+        "Partida"
+      ]
+    ]
+  }
+];
+
+const sourceJobs = {
+  "kimia": {
+    "name": "Kimia",
+    "title": "Kimia · Tarkin Studios",
+    "role": "Ingeniero de software",
+    "date": "2022 — Actualidad",
+    "copy": "Desarrollo servicios web y un SDK de recompensas para varios juegos. También trabajo en la simulación multijugador y en las herramientas que usamos para crear niveles.",
+    "ids": [
+      "tarkin-rewards",
+      "stumble-cars",
+      "mahjong-triple-zen"
+    ]
+  },
+  "jumit": {
+    "name": "Jumit Games",
+    "title": "Jumit Games",
+    "own": true,
+    "role": "Cofundador y desarrollador",
+    "date": "2017 — 2021",
+    "copy": "Cofundé el estudio y participé en Rolling Adventure desde la idea inicial hasta su publicación. Diseñé niveles y trabajé en la arquitectura y la programación del juego para PC y consola.",
+    "ids": [
+      "rolling-adventure"
+    ]
+  },
+  "vertex": {
+    "name": "Vertex",
+    "title": "Vertex",
+    "role": "Desarrollador y líder técnico",
+    "date": "2017 — 2021",
+    "copy": "Lideré el desarrollo de Coliseum. En el mismo estudio trabajé en juegos educativos y en una herramienta que conecta un modelo 3D de un edificio con su base de datos.",
+    "ids": [
+      "grhs3d",
+      "coliseum",
+      "numeric-chaos"
+    ]
+  },
+  "indie": {
+    "name": "Proyectos propios",
+    "title": "Proyectos propios",
+    "own": true,
+    "role": "Diseño y programación",
+    "date": "Desarrollo independiente",
+    "copy": "Cofundé Jumit Games, el estudio donde creamos Rolling Adventure. También desarrollé las carreras multijugador de Motor Blaze y diseñé niveles para Just Move It.",
+    "ids": [
+      "rolling-adventure",
+      "motor-blaze",
+      "just-move-it"
+    ]
+  }
+};
