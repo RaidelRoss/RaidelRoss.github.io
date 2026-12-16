@@ -108,7 +108,8 @@ const english={
   "Bote": "Paper Boat",
   "Blender · Render 3D": "Blender · 3D render",
   "Unity · Jugabilidad": "Unity · Gameplay",
-  "Prototipo · Vista cenital": "Top-down prototype",
+  "Unreal Engine · Tiempo real": "Unreal Engine · Real time",
+  "Prototipo jugable": "Playable prototype",
   "Gelatin en Android": "Gelatin on Android",
   "Desarrollo servicios web y un SDK de recompensas para varios juegos. También trabajo en la simulación multijugador y en las herramientas que usamos para crear niveles.": "I build web services and a rewards SDK shared by several games. I also work on multiplayer simulation and the tools we use to design levels.",
   "Cofundé el estudio y participé en Rolling Adventure desde la idea inicial hasta su publicación. Diseñé niveles y trabajé en la arquitectura y la programación del juego para PC y consola.": "I co-founded the studio and helped take Rolling Adventure from the original idea to release. I designed levels and worked on the game’s architecture and programming for PC and console.",
@@ -116,7 +117,7 @@ const english={
   "Cofundé Jumit Games, el estudio donde creamos Rolling Adventure. También desarrollé las carreras multijugador de Motor Blaze y diseñé niveles para Just Move It.": "I co-founded Jumit Games, where we created Rolling Adventure. I also developed multiplayer racing for Motor Blaze and designed levels for Just Move It.",
   "Un bote de papel recorre un arroyo. Trabajé la cámara, la iluminación y la estela para que se perciba el movimiento del agua.": "A paper boat travels down a stream. I worked on the camera, lighting and wake to bring out the motion of the water.",
   "Un juego de plataformas en el que cambiar de dirección en el momento justo permite sortear los obstáculos. Diseñé los niveles y trabajé en la programación y los gráficos.": "A platformer where a change of direction at just the right moment lets you dodge obstacles. I designed levels and worked on programming and graphics.",
-  "Prototipo jugable con cámara cenital y controles táctiles para desplazarse por el escenario.": "A playable prototype with a top-down camera and touch controls for moving through the environment.",
+  "Estudio en Unreal Engine. La cámara sigue una lancha a ras del agua y se eleva para mostrar su recorrido entre las rocas.": "An Unreal Engine study. The camera follows a motorboat at water level, then rises to reveal its path through the rocks.",
   "Adapté el método de Soft Matter a Unity y optimicé la simulación para móviles Android de gama media-baja.": "I adapted the Soft Matter approach to Unity and optimized the simulation for lower mid-range Android phones."
 };
 const englishProjects={
@@ -254,6 +255,11 @@ const englishProjects={
     "Educational game · Design",
     "An educational game where players interact with numbers as characters.",
     "I worked on the design and implementation at Vertex."
+  ],
+  "soldier": [
+    "Top-down view · Touch controls",
+    "An action prototype with a top-down camera.",
+    "I worked on the touch controls for moving the character through the environment."
   ],
   "just-move-it": [
     "Puzzles · Level design",

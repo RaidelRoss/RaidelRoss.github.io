@@ -7,6 +7,8 @@
 <meta name="description" content="Raidel Ross, senior software engineer in Madrid. Web, backend, 3D tools and games.">
 <meta name="theme-color" content="#101315">
 <title>Raidel Ross · Software Engineering</title>
+<link rel="preload" href="media/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/clips/rolling-adventure.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:Space;src:url('media/space-grotesk.woff2');font-weight:300 700;font-display:swap}
 :root{color-scheme:dark;--bg:#101315;--txt:#f2f5f4;--soft:#aab2b8;--line:#2c3236;--accent:#99ead0;--mono:'SFMono-Regular',Consolas,monospace;scroll-behavior:smooth}
@@ -89,7 +91,7 @@ html{scrollbar-gutter:stable}#inicio{scroll-margin:95px}.shots{font:12px var(--m
 .cover{aspect-ratio:1.8}
 .cover img{object-position:center}
 .cover img[src*="coliseum/portada"]{object-position:50% 59%}
-.cover img[src*="tarkin-rewards/portada"]{object-fit:contain;background:url('media/tarkin-rewards/fondo.png') center / cover;padding:9%}
+.cover img[src*="tarkin-rewards/portada"]{object-fit:contain;background:url('media/tarkin-rewards/fondo.webp') center / cover;padding:9%}
 .cover.tall{background:linear-gradient(140deg,#2c373e,#1b2128)}
 .cover.tall img{height:110%;width:35%;object-fit:cover;box-shadow:0 0 0 1px #ffffff22,0 5px 16px #0005}
 .cover.tall img:first-child{transform:translateY(7%) rotate(-7deg);border-radius:8px}
@@ -233,7 +235,11 @@ input::placeholder{color:var(--soft)}
 </style>
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="motion.css">
-<script src="language.js"></script>
+<script defer src="language.js"></script>
+<script defer src="proyectos.js"></script>
+<script defer src="videos.js"></script>
+<script defer src="interfaz.js"></script>
+<script defer src="motion.js"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -264,7 +270,7 @@ input::placeholder{color:var(--soft)}
 <div class="actions row"><a class="cta" href="#proyectos"><span data-copy="Ver proyectos">View projects</span> <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="plain" href="#experiencia"><span data-copy="Mi trayectoria">My experience</span> <svg><use href="#next"/></svg></a></div>
 </div>
 <div class="showcase" role="group" aria-label="Project videos" data-aria-label="Vídeos de proyectos">
-<a id="openHero" href="#rolling-adventure"><video id="shot" muted playsinline preload="none" poster="media/clips/rolling-adventure.jpg" data-preview="rolling-adventure" aria-hidden="true"></video></a>
+<a id="openHero" href="#rolling-adventure"><video id="shot" muted playsinline preload="none" poster="media/clips/rolling-adventure.webp" data-preview="rolling-adventure" aria-hidden="true"></video></a>
 <div class="fig row">
 <a id="caseHero" href="#rolling-adventure"></a>
 <div class="slides row"><span class="shots"></span><button class="round playback" id="heroPause" aria-label="Pause slideshow" data-aria-label="Pausar portada"></button><button class="round" id="back" aria-label="Previous slide" data-aria-label="Área anterior"><svg><use href="#prev"/></svg></button><button class="round" id="forward" aria-label="Next slide" data-aria-label="Área siguiente"><svg><use href="#next"/></svg></button></div>
@@ -306,9 +312,5 @@ input::placeholder{color:var(--soft)}
 </div>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="closeBar"><button class="round close" aria-label="Close details" data-aria-label="Cerrar ficha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="body"></div></dialog>
 
-<script src="proyectos.js"></script>
-<script src="videos.js"></script>
-<script src="interfaz.js"></script>
-<script src="motion.js"></script>
 </body>
 </html>

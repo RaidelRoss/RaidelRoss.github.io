@@ -1,12 +1,13 @@
 // Increment this release ID when updating portfolio assets.
 const family='ross-portfolio-'+new URL(self.registration.scope).pathname+'-';
-const cacheName=family+'v8.6';
+const cacheName=family+'v9.4';
 const base=self.registration.scope;
-const shell=['index.html','home.css','motion.css','language.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.jpg'];
+const shell=['index.html','home.css','motion.css','language.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const store=await caches.open(cacheName);
-    await store.addAll(shell.map(file=>new Request(new URL(file,base),{cache:'reload'})));
+    const cache=self.registration.active?'no-cache':'force-cache';
+    await store.addAll(shell.map(file=>new Request(new URL(file,base),{cache})));
     await self.skipWaiting();
   })());
 });

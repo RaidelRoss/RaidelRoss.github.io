@@ -3,6 +3,7 @@
 // A null entry keeps the short preview in the detail view.
 const fullVideos = {
   blender: 'blender-v1.mp4',
+  arroyo: 'arroyo-v1.mp4',
   fravity: 'fravity-v2.mp4',
   soldier: 'soldier-v2.mp4',
   'stumble-cars': 'stumble-cars-v1.mp4',

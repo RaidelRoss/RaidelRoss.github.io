@@ -26,10 +26,12 @@ function enableSwipe(target, move) {
 const findProject = id=>projects.find(p=>p.id===id);
 const dialog=$('#detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let slide=0, heroTimer=0, heroOn=!reduce.matches, labOn=!reduce.matches, heroVisible=false;
+const saveData=navigator.connection?.saveData===true;
+let slide=0, heroTimer=0, heroOn=!reduce.matches&&!saveData, labOn=heroOn, heroVisible=false;
 let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
-const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" poster="media/clips/'+clip+'.jpg" data-preview="'+clip+'"></video>';
+const posterFor=clip=>'media/clips/'+clip+'.webp';
+const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" data-preview="'+clip+'"></video>';
 function playbackLabel(button,on,name){
   button.innerHTML=icon(on?'pause':'play')+(name==='vídeos'?t(on?'Pausar vídeos':'Reproducir'):'');
   button.setAttribute('aria-label',t((on?'Pausar ':'Reproducir ')+name));
@@ -52,9 +54,9 @@ function syncMotion(){
   if(advance)heroTimer=setTimeout(()=>{
     if(clip.paused || clip.error || clip.readyState<3)moveHero(1);
   },12000);
-  document.querySelectorAll('#mosaic video').forEach(v=>playClip(v,live&&labOn&&seenClips.has(v)));
+  syncLab(live);
   playbackLabel($('#heroPause'),heroOn,'portada');
-  playbackLabel($('#labPause'),labOn,'vídeos');
+  playbackLabel($('#labPause'),labOn&&!(heroVisible&&heroOn),'vídeos');
   if($('#job .samples'))syncSamples();
 }
 let originCard=null;
@@ -70,7 +72,7 @@ function moveHero(step) {
   if(last.dataset.preview!==clip){
     const frame=document.createElement('video');
     frame.muted=true;frame.playsInline=true;frame.preload='none';
-    frame.poster='media/clips/'+clip+'.jpg';
+    frame.poster=posterFor(clip);
     frame.dataset.preview=clip;
     frame.setAttribute('aria-hidden','true');
     last.onended=null;
@@ -96,14 +98,19 @@ enableSwipe($('#openHero'),moveHero);
 $('#back').onclick=()=>moveHero(-1);
 $('#forward').onclick=()=>moveHero(1);
 $('#heroPause').onclick=()=>{heroOn=!heroOn;syncMotion()};
-$('#labPause').onclick=()=>{labOn=!labOn;syncMotion()};
+$('#labPause').onclick=()=>{
+  const playing=labOn&&!(heroVisible&&heroOn);
+  labOn=!playing;
+  if(labOn&&heroVisible)heroOn=false;
+  syncMotion();
+};
 document.addEventListener('visibilitychange',syncMotion);
-reduce.addEventListener('change',()=>{heroOn=labOn=samplesOn=!reduce.matches;syncMotion()});
+reduce.addEventListener('change',()=>{samplesOn=!reduce.matches;heroOn=labOn=samplesOn&&!saveData;syncMotion()});
 const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
   const s=getStudy(id);
-  const visual=s.clip?clipTag(s.clip):'<img loading="lazy" src="media/clips/'+s.image+'" alt="">';
+  const visual=s.clip?clipTag(s.clip):'<img loading="lazy" decoding="async" src="media/lab/'+s.image+'" alt="">';
   return '<a class="study" href="#'+s.id+'" style="--aspect:'+s.ratio+'"><div class="frame">'+visual+
     '<span class="expand">'+icon('out')+'</span>'+(s.clip?'':'<span class="artmark">'+t('Captura')+'</span>')+'</div>'+
     '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a>';
@@ -115,12 +122,33 @@ const observeHero=new IntersectionObserver(entries=>{
   syncMotion();
 },{threshold:[0,.3]});
 observeHero.observe($('#openHero'));
+// Avoid fetching several MP4s when Lab only peeks into a tall viewport.
+const pendingLab=new Map();
+function syncLab(live=!document.hidden&&!dialog.open){
+  const allowed=live&&labOn&&!(heroVisible&&heroOn);
+  for(const video of document.querySelectorAll('#mosaic video')){
+    if(!allowed||!seenClips.has(video)){
+      clearTimeout(pendingLab.get(video));
+      pendingLab.delete(video);
+      playClip(video,false);
+    }else if(video.hasAttribute('src')){
+      playClip(video,true);
+    }else if(!pendingLab.has(video)){
+      pendingLab.set(video,setTimeout(()=>{
+        pendingLab.delete(video);
+        if(!document.hidden&&!dialog.open)playClip(video,true);
+      },450));
+    }
+  }
+}
 const observeLab=new IntersectionObserver(entries=>{
   for(const entry of entries){
-    if(entry.intersectionRatio>=.2)seenClips.add(entry.target);
-    else seenClips.delete(entry.target);
-    playClip(entry.target,labOn&&seenClips.has(entry.target)&&!document.hidden&&!dialog.open);
+    const video=entry.target;
+    if(entry.isIntersecting&&!video.poster)video.poster=posterFor(video.dataset.preview);
+    if(entry.intersectionRatio>=.2)seenClips.add(video);
+    else seenClips.delete(video);
   }
+  syncLab();
 },{threshold:[0,.2]});
 document.querySelectorAll('#mosaic video').forEach(v=>observeLab.observe(v));
 moveHero(0);
@@ -136,15 +164,14 @@ function projectCover(p){
   return p.id==="rumble-racers"?p.media[0]:p.cover||p.illustration;
 }
 function rowCard(p){
-  const src=projectCover(p);
-  return '<a class="entry" href="#'+p.id+'"><img loading="lazy" alt="" src="'+src+'">'+
+  return '<a class="entry" href="#'+p.id+'"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="media/catalog/'+p.id+'.webp">'+
     '<div><h3>'+p.name+'</h3><p>'+p.skill+'</p></div>'+icon('out')+'</a>';
 }
 function jobCard(p) {
   const tall=portraits.has(p.id);
   const pictures=tall?p.media.slice(0,3):[projectCover(p)];
   return '<a class="card" href="#'+p.id+'"><span class="cover'+(tall?' tall':'')+'">'+
-    pictures.map(src=>'<img alt="" loading="lazy" src="'+src+'">').join('')+
+    pictures.map(src=>'<img alt="" loading="lazy" decoding="async" data-src="'+src.replace('media/','media/jobs/').replace(/\.[^.]+$/,'.webp')+'">').join('')+
     (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':'')+
     '</span><h3>'+p.name+icon('out')+'</h3></a>';
 }
@@ -195,6 +222,7 @@ function rotateSamples(step){
     copy.inert=copy.dataset.company!==id;
   }
   Array.from(samplePages.children).forEach((el,i)=>el.inert=i!==currentPage);
+  loadCurrentCards();
   $('#samplesCount').textContent=count(currentPage,total);
   if(step&&!reduce.matches){
     const panels=[samplePages.children[currentPage]];
@@ -223,6 +251,12 @@ $('#samplesNext').onclick=()=>rotateSamples(1);
 for(const el of [descriptions,samplePages]){
   enableSwipe(el,rotateSamples);
   for(const ev of ['pointerover','pointerout','focusin','focusout'])el.addEventListener(ev,()=>queueMicrotask(syncSamples));
+}
+function loadCurrentCards(){
+  for(const image of samplePages.children[currentPage].querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    delete image.dataset.src;
+  }
 }
 buildExperience();
 new IntersectionObserver(([entry])=>{
@@ -328,7 +362,7 @@ function openVideo(container,clip,title){
   video.playsInline=true;
   video.muted=true;
   video.preload='none';
-  video.poster='media/clips/'+clip+'.jpg';
+  video.poster=posterFor(clip);
   video.setAttribute('aria-label',title);
   const message=document.createElement('span');
   message.className='videoMessage';
@@ -348,7 +382,7 @@ function openVideo(container,clip,title){
       }
     };
     video.src=isFull?'media/full/'+encodeURIComponent(full):shortURL;
-    if(!reduce.matches&&!document.hidden)playClip(video,true);
+    if(!reduce.matches&&!saveData&&!document.hidden)playClip(video,true);
   }
   loadVideo(Boolean(full));
 }
@@ -362,6 +396,7 @@ function switchMedia(clip){
   $('.stage').hidden=$('.galleryBar').hidden=!!clip;
   document.querySelectorAll('.clipSwitch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===clip));
   if(clip)openVideo(player,clip,active.name);
+  else showPhoto(0);
 }
 function profile() {
   return '<div class="details"><div class="kicker">'+t(bio.type)+'</div><h2 id="detailTitle">'+bio.name+
@@ -397,7 +432,7 @@ function route() {
       photoIndex=0;
       showPhoto(0);
     };
-    showPhoto(0);
+    if(!active.clips)showPhoto(0);
     enableSwipe($('[data-zoom]'),showPhoto);
     $('#prevPic').onclick = ()=>showPhoto(-1);
     $('#nextPic').onclick = ()=>showPhoto(1);
