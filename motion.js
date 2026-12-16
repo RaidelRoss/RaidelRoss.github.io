@@ -39,7 +39,7 @@ const reveal=new IntersectionObserver(entries=>{
       duration:560,easing:'cubic-bezier(.15,.72,.25,1)',fill:'backwards',delay:Number(entry.target.dataset.delay||0)});
   }
 },{rootMargin:'0px 0px -3% 0px'});
-for(const el of document.querySelectorAll('.sectionHead,#job,.study,#featured,.filters,.directory,#contacto')){
+for(const el of document.querySelectorAll('.sectionHead,#job,.study,.filters,.directory,#contacto')){
   if(el.matches('.study'))el.dataset.delay=String([...el.parentNode.children].indexOf(el)*70);
   reveal.observe(el);
 }

@@ -27,7 +27,7 @@ const findProject = id=>projects.find(p=>p.id===id);
 const dialog=$('#detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let slide=0, heroTimer=0, heroOn=!reduce.matches, labOn=!reduce.matches, heroVisible=false;
-let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer, rotateSamples;
+let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
 const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" poster="media/clips/'+clip+'.jpg" data-preview="'+clip+'"></video>';
 function playbackLabel(button,on,name){
@@ -55,7 +55,7 @@ function syncMotion(){
   document.querySelectorAll('#mosaic video').forEach(v=>playClip(v,live&&labOn&&seenClips.has(v)));
   playbackLabel($('#heroPause'),heroOn,'portada');
   playbackLabel($('#labPause'),labOn,'vídeos');
-  syncSamples();
+  if($('#job .samples'))syncSamples();
 }
 let originCard=null;
 function moveHero(step) {
@@ -132,98 +132,103 @@ function studyDetail(s){
     '</div><h2 id="detailTitle">'+s.name+'</h2><p>'+s.desc+'</p>'+
     (s.link?'<div class="links">'+external(s.link[1],s.link[0])+'</div>':'')+'</div>';
 }
-let page=0;
-function showSet(delta){
-  const total=Math.ceil(home.featured.length/3);
-  page=(page+delta+total)%total;
-  $('#featured').innerHTML=home.featured.slice(3*page,3*page+3).map(id=>card(findProject(id))).join('');
-  $('#page').textContent=count(page,total);
-  if(delta&&!reduce.matches)document.querySelectorAll('#featured .card').forEach((el,i)=>el.animate(
-    [{opacity:0,transform:'translateX('+Math.sign(delta)*28+'px)'},{opacity:1,transform:'none'}],
-    {duration:420,delay:i*55,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+function projectCover(p){
+  return p.id==="rumble-racers"?p.media[0]:p.cover||p.illustration;
 }
-$('#prevSet').onclick=()=>showSet(-1);
-$('#nextSet').onclick=()=>showSet(1);
-showSet(0);
 function rowCard(p){
-  const src=p.illustration||(p.id==='rumble-racers'?p.media[0]:p.cover);
+  const src=projectCover(p);
   return '<a class="entry" href="#'+p.id+'"><img loading="lazy" alt="" src="'+src+'">'+
     '<div><h3>'+p.name+'</h3><p>'+p.skill+'</p></div>'+icon('out')+'</a>';
 }
-function card(p,compact=false) {
+function jobCard(p) {
   const tall=portraits.has(p.id);
-  const pictures=tall?p.media.slice(0,3):[compact && p.id==='tarkin-rewards'?p.cover:p.illustration||(p.id==='rumble-racers'?p.media[0]:p.cover)];
+  const pictures=tall?p.media.slice(0,3):[projectCover(p)];
   return '<a class="card" href="#'+p.id+'"><span class="cover'+(tall?' tall':'')+'">'+
     pictures.map(src=>'<img alt="" loading="lazy" src="'+src+'">').join('')+
-    (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':!compact&&p.clips?'<span class="clipMark">'+icon('play')+'</span>':'')+
-    '</span><h3>'+p.name+icon('out')+'</h3>'+(compact?'':'<p>'+p.skill+'</p>')+'</a>';
+    (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':'')+
+    '</span><h3>'+p.name+icon('out')+'</h3></a>';
 }
 const jobTabs=$('.employers');
-function jobButtons(){jobTabs.innerHTML=Object.entries(jobs).map(([id,j])=>'<button data-job="'+id+'">'+j.name+'</button>').join('');
-}
-jobButtons();
-let currentJob="kimia";
+const descriptions=$('.jobDescriptions'), samplePages=$('.samplePages');
+let experiencePages=[], currentPage=0;
 function belongsTo(p,id) {
   return id==='indie' ? Boolean(jobs[p.job]?.own) : p.job===id;
 }
-function syncSamples(){
-  clearTimeout(samplesTimer);
-  const pause=$('#samplesPause');
-  if(!pause)return;
-  playbackLabel(pause,samplesOn,'proyectos');
-  const samples=$('#job .samples');
-  samples.setAttribute('aria-live',samplesOn?'off':'polite');
-  if(samplesOn&&samplesVisible&&!document.hidden&&!dialog.open&&
-      !samples.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&samples.matches(':hover'))){
-    samplesTimer=setTimeout(()=>rotateSamples(1),7000);
-  }
+function buildExperience(){
+  jobTabs.innerHTML=Object.entries(jobs).map(([id,j])=>'<button data-job="'+id+'">'+j.name+'</button>').join('');
+  experiencePages=[];
+  descriptions.innerHTML=Object.entries(jobs).map(([id,j])=>{
+    const list=projects.filter(p=>belongsTo(p,id)), n=list.length;
+    const ordered=[...new Set([...j.ids,...list.filter(p=>portraits.has(p.id)).map(p=>p.id),...list.map(p=>p.id)])];
+    for(let i=0;i<ordered.length;i+=3){
+      experiencePages.push({id,n,items:ordered.slice(i,i+3)});
+    }
+    return '<div class="jobcopy" data-company="'+id+'" inert><div class="date">'+j.date+'</div><h3>'+j.title+
+      '</h3><div class="position">'+j.role+'</div><p>'+j.copy+'</p><button class="jobAll">'+
+      (n===1?t('Ver proyecto'):say('Ver los '+n+' proyectos','View all '+n+' projects'))+' '+icon('next')+'</button></div>';
+  }).join('');
+  samplePages.innerHTML=experiencePages.map(({items})=>
+    '<div class="samples size'+items.length+'" inert>'+items.map(k=>jobCard(findProject(k))).join('')+'</div>'
+  ).join('');
+  rotateSamples(0);
 }
+function syncSamples(restart=false){
+  const pause=$('#samplesPause');
+  playbackLabel(pause,samplesOn,'carrusel de experiencia');
+  $('#job').setAttribute('aria-live',samplesOn?'off':'polite');
+  const reading=$('.samplePages:focus-within,.jobDescriptions:focus-within')||
+    (matchMedia('(hover:hover)').matches&&$('#job .card:hover,.jobAll:hover'));
+  const running=samplesOn&&samplesVisible&&!document.hidden&&!dialog.open&&!reading;
+  if(!running||restart){
+    clearTimeout(samplesTimer);
+    samplesTimer=null;
+  }
+  if(running&&!samplesTimer)samplesTimer=setTimeout(()=>rotateSamples(1),7000);
+}
+function rotateSamples(step){
+  const total=experiencePages.length;
+  const previous=experiencePages[currentPage].id;
+  currentPage=(currentPage+step+total)%total;
+  const {id}=experiencePages[currentPage];
+  jobTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.job===id));
+  for(const copy of descriptions.children){
+    copy.inert=copy.dataset.company!==id;
+  }
+  Array.from(samplePages.children).forEach((el,i)=>el.inert=i!==currentPage);
+  $('#samplesCount').textContent=count(currentPage,total);
+  if(step&&!reduce.matches){
+    const panels=[samplePages.children[currentPage]];
+    if(previous!==id)panels.push(descriptions.querySelector(':not([inert]).jobcopy'));
+    panels.forEach(el=>el.animate(
+      [{opacity:0,transform:'translateX('+Math.sign(step)*18+'px)'},{opacity:1,transform:'none'}],
+      {duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}));
+  }
+  syncSamples(true);
+}
+function showJob(id){
+  const first=experiencePages.findIndex(page=>page.id===id);
+  if(first>=0)rotateSamples(first-currentPage);
+}
+jobTabs.onclick=e=>{if(e.target.dataset.job)showJob(e.target.dataset.job)};
+descriptions.onclick=e=>{
+  if(!e.target.closest('.jobAll'))return;
+  const {id,n,items}=experiencePages[currentPage];
+  if(n===1){location.hash=items[0];return}
+  filter='Todos';scope=id;$('#query').value='';drawGrid();
+  location.hash='proyectos';
+};
+$('#samplesPause').onclick=()=>{samplesOn=!samplesOn;syncSamples()};
+$('#samplesPrev').onclick=()=>rotateSamples(-1);
+$('#samplesNext').onclick=()=>rotateSamples(1);
+for(const el of [descriptions,samplePages]){
+  enableSwipe(el,rotateSamples);
+  for(const ev of ['pointerover','pointerout','focusin','focusout'])el.addEventListener(ev,()=>queueMicrotask(syncSamples));
+}
+buildExperience();
 new IntersectionObserver(([entry])=>{
   samplesVisible=entry.intersectionRatio>=.35;
   syncSamples();
 },{threshold:[0,.35]}).observe($('#job'));
-
-function showJob(id) {
-  currentJob=id;
-  const j=jobs[id], list=projects.filter(p=>belongsTo(p,id)), n=list.length;
-  // Show the curated selection first, then the remaining mobile games and other work.
-  const ordered=[...new Set([...j.ids,...list.filter(p=>portraits.has(p.id)).map(p=>p.id),...list.map(p=>p.id)])];
-  const total=Math.ceil(n/3);
-  let group=0;
-  const controls=total>1?'<div class="sampleNav slides row"><span id="samplesCount"></span>'+
-    '<button id="samplesPause" class="round playback"></button>'+
-    '<button id="samplesPrev" class="round" aria-label="'+t('Proyectos anteriores')+'">'+icon('prev')+'</button>'+
-    '<button id="samplesNext" class="round" aria-label="'+t('Proyectos siguientes')+'">'+icon('next')+'</button></div>':'';
-  jobTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.job===id));
-  $('#job').innerHTML='<div class="jobcopy"><div class="date">'+j.date+'</div><h3>'+j.title+'</h3><div class="position">'+j.role+'</div><p>'+j.copy+'</p>'+
-    '<button id="jobAll">'+(n===1?t('Ver proyecto'):say('Ver los '+n+' proyectos','View all '+n+' projects'))+' '+icon('next')+'</button></div>'+
-    '<div class="jobGallery"><div class="samples size'+Math.min(n,3)+'"></div>'+controls+'</div>';
-  const samples=$('#job .samples');
-  rotateSamples=step=>{
-    group=(group+step+total)%total;
-    samples.innerHTML=ordered.slice(group*3,group*3+3).map(k=>card(findProject(k),true)).join('');
-    if(total>1)$('#samplesCount').textContent=count(group,total);
-    if(!reduce.matches)Array.from(samples.children).forEach((el,i)=>el.animate(
-      [{opacity:0,transform:step?'translateX('+step*18+'px)':'translateY(14px)'},{opacity:1,transform:'none'}],
-      {duration:420,delay:i*50,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
-    syncSamples();
-  };
-  if(total>1){
-    $('#samplesPause').onclick=()=>{samplesOn=!samplesOn;syncSamples()};
-    $('#samplesPrev').onclick=()=>rotateSamples(-1);
-    $('#samplesNext').onclick=()=>rotateSamples(1);
-    for(const ev of ['pointerenter','pointerleave','focusin','focusout'])samples.addEventListener(ev,()=>queueMicrotask(syncSamples));
-    enableSwipe(samples,rotateSamples);
-  }
-  rotateSamples(0);
-  $('#jobAll').onclick=()=>{
-    if(n===1){ location.hash=j.ids[0];return; }
-    filter='Todos';scope=id;$('#query').value='';drawGrid();
-    location.hash='proyectos';
-  };
-}
-jobTabs.onclick=e=>{if(e.target.dataset.job)showJob(e.target.dataset.job)};
-showJob('kimia');
 
 const categories=['Todos','Backend','Web','3D','SDK','Herramientas','Automatización','Datos','Videojuegos'];
 const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -361,6 +366,10 @@ function profile() {
     '</h2><p>'+bio.copy.map(t).join('</p><p>')+'</p><div class="links">'+external(bio.link[1],t(bio.link[0]))+'</div></div>';
 }
 function route() {
+  if(location.hash==='#destacados'){
+    history.replaceState(history.state,'','#proyectos');
+    $('#proyectos').scrollIntoView();
+  }
   const hash = location.hash.slice(1);
   active = projects.find(p=>p.id===hash);
   const study=getStudy(hash);
@@ -417,7 +426,7 @@ dialog.addEventListener('close',()=>{
 let leavingDetail=false;
 document.addEventListener('click',e=>{
   if(dialog.open)return;
-  const trigger=e.target.closest('a[href^="#"], #profileButton, #jobAll');
+  const trigger=e.target.closest('a[href^="#"], #profileButton, .jobAll');
   if(!trigger)return;
   originCard=trigger.querySelector('.cover,.frame,img')||trigger;
 },true);
@@ -470,8 +479,8 @@ function setLanguage(next){
   lang=next;
   try { localStorage.setItem(languageKey,lang); } catch {}
   translate();
-  jobButtons();showJob(currentJob);
-  filterButtons();drawGrid();showSet(0);
+  buildExperience();
+  filterButtons();drawGrid();
   document.querySelectorAll('#mosaic .study').forEach((el,i)=>{
     const study=getStudy(home.lab[i]);
     el.querySelector('h3').textContent=study.name;

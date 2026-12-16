@@ -1,21 +1,21 @@
 /* Portada y navegación */
 nav{gap:clamp(18px,2.4vw,36px)}
 #openHero video{display:block;width:100%;height:100%;object-fit:contain;background:#090c0d}
-.playback svg,.clipMark svg{fill:currentColor;stroke:none;width:15px;height:15px}
-#page{font:13px var(--mono);color:var(--soft);margin-right:12px}
+.playback svg{fill:currentColor;stroke:none;width:15px;height:15px}
 .jobGallery{min-width:0}
-.jobGallery:has(.sampleNav) .samples{touch-action:pan-y pinch-zoom}
-.jobGallery:has(.sampleNav) .samples .card h3{min-height:2.52em;align-items:flex-start;overflow-wrap:anywhere}
+.jobDescriptions,.samplePages{display:grid;grid-template-columns:minmax(0,1fr);touch-action:pan-y pinch-zoom}
+.jobDescriptions>*,.samplePages>*{grid-area:1/1}
+.jobDescriptions>[inert],.samplePages>[inert]{visibility:hidden}
+.jobGallery .samples .card h3{align-items:flex-start;overflow-wrap:anywhere}
+.jobGallery .samples.size1 .cover{aspect-ratio:3.85}
 .sampleNav{justify-content:flex-end;margin-top:8px}
 .sampleNav .round{height:34px;width:34px}
 #samplesCount{font:12px var(--mono);color:var(--soft);margin-right:6px}
-@media(max-width:520px){.jobGallery:has(.sampleNav) .samples .card h3{min-height:3.78em}}
-#destacados,#lab,#contacto{padding:42px 0 56px;border-top:1px solid var(--line)}
-#destacados .more{width:fit-content}
-.clipMark,.expand{position:absolute;background:#0b0e11b8;backdrop-filter:blur(8px);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff44;bottom:12px;left:12px}
-.clipMark svg{width:14px;transform:translateX(1px)}
+@media(max-width:1050px){.jobGallery .samples.size1 .cover{aspect-ratio:3.2}}
+@media(max-width:790px){.jobGallery .samples.size1 .cover{aspect-ratio:2.8}}
+#lab,#contacto{padding:42px 0 56px;border-top:1px solid var(--line)}
+.expand{position:absolute;background:#0b0e11b8;backdrop-filter:blur(8px);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff44;bottom:12px;left:12px}
 .card .cover img[src*="just-move-it"]{width:35%}
-#featured .cover{outline:1px solid #ffffff0f;outline-offset:-1px}
 /* Estudios: los dos vídeos de paisaje comparten columna. */
 #lab{padding-top:36px}
 .labHeading{gap:20px;align-items:baseline}
@@ -70,10 +70,9 @@ nav{gap:clamp(18px,2.4vw,36px)}
  .entry h3{font-size:17px}.entry p{font-size:13px}
 }
 @media(max-width:790px){
- nav{gap:16px}nav a[href="#destacados"]{display:none}
- #destacados,#lab,#contacto{padding:31px 0 37px}
- #destacados .sectionHead{gap:12px}#featTitle{font-size:26px}
- #page{display:none}.slides .round{width:32px;height:32px}
+ nav{gap:16px}
+ #lab,#contacto{padding:31px 0 37px}
+ .slides .round{width:32px;height:32px}
  .labHeading{gap:10px}.labHeading p{font-size:14px}
  #labPause{font-size:13px;padding:8px 11px}
  #mosaic{grid-template-columns:1fr 1fr;gap:18px 12px}
@@ -90,8 +89,6 @@ nav{gap:clamp(18px,2.4vw,36px)}
  #contacto .local{font-size:14px}
 }
 @media(max-width:490px){
- #featTitle{font-size:clamp(21px,5.9vw,26px)}
- #destacados .slides{gap:4px}
  #lab .sectionHead{gap:6px}
  .labHeading p{display:none}
  #labPause{padding:8px 12px}
@@ -104,7 +101,6 @@ nav{gap:clamp(18px,2.4vw,36px)}
 @media(max-width:370px){
  nav{gap:11px}nav .outline{padding:7px 10px}
  .slides .round{width:29px;height:29px}
- #destacados .sectionHead{gap:5px}
  .entry img{width:63px;height:49px}.entry{gap:10px}
  .entry h3{font-size:16px}.entry p{font-size:12px}
 }

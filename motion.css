@@ -20,14 +20,13 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 .headerActions .outline{padding:10px 17px}
 #menuToggle{display:none}
 #contacto h2 [data-copy]{color:inherit}
-#lab,#experiencia,#destacados,#proyectos{scroll-margin-top:0}
+#lab,#experiencia,#proyectos{scroll-margin-top:0}
 #contacto{scroll-margin-top:15px}
-.more{margin:30px auto 0}
-#jobAll svg,.more svg,.cta svg{transition:transform .24s}
-#jobAll:hover svg,.more:hover svg{transform:translateX(5px)}
+.jobAll svg,.cta svg{transition:transform .24s}
+.jobAll:hover svg{transform:translateX(5px)}
 .hero .cta:hover svg{transform:translateY(3px)}
 #contacto .cta:hover svg{transform:translate(3px,-3px)}
-#jobAll{min-height:28px}
+.jobAll{min-height:28px}
 .employers button,.filters button{transition:background .22s,border-color .22s,color .22s}
 #job>*{animation-duration:.42s}
 .samples .card h3{line-height:1.26}
@@ -105,7 +104,6 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
  #caseHero b{font-size:16px}
  .showcase::before,.showcase::after{filter:blur(36px);opacity:.11}
  #lab{padding-top:24px}
- #featTitle{font-size:clamp(21px,5.75vw,29px)}
  #contacto h2{font-size:clamp(46px,12vw,70px)}
  .studyText h3{font-size:17px}
  .studyText span{font-size:12px}

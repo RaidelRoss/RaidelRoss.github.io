@@ -1,16 +1,5 @@
-// Edita estos tres listados para cambiar la selección y el orden de la portada.
+// Selección y orden de la portada y de Lab.
 const home = {
-  "featured": [
-    "tarkin-rewards",
-    "stumble-cars",
-    "grhs3d",
-    "rolling-adventure",
-    "build-launcher",
-    "bigquery",
-    "coliseum",
-    "playverse",
-    "rumble-racers"
-  ],
   "hero": [
     ["rolling-adventure", "Diseño de niveles"],
     ["stumble-cars", "Multijugador"],
@@ -91,13 +80,11 @@ const sourceProjects = [
       "SDK",
       "Herramientas"
     ],
-    "art": "sistema",
     "flow": [
       "SDK de Unity",
       "API de recompensas",
       "App y panel web"
-    ],
-    "illustration": "media/ilustraciones/sistema.png"
+    ]
   },
   {
     "id": "stumble-cars",
@@ -163,13 +150,11 @@ const sourceProjects = [
       "Backend",
       "Herramientas"
     ],
-    "art": "espacio",
     "flow": [
       "Vista 3D en Unity",
       "Servicios PHP",
       "PostgreSQL"
-    ],
-    "illustration": "media/ilustraciones/espacio.png"
+    ]
   },
   {
     "id": "rolling-adventure",
