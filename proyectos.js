@@ -1,4 +1,4 @@
-// Selección y orden de la portada y de Lab.
+// La portada, Lab y el catálogo tienen un orden independiente de Experiencia.
 const home = {
   "hero": [
     ["rolling-adventure", "Diseño de niveles"],
@@ -12,6 +12,31 @@ const home = {
     "fravity",
     "soldier",
     "gelatin"
+  ],
+  "catalog": [
+    "stumble-cars",
+    "rolling-adventure",
+    "tarkin-rewards",
+    "coliseum",
+    "rumble-racers",
+    "build-launcher",
+    "bigquery",
+    "playverse",
+    "arrow-path",
+    "fruit-match-fusion",
+    "mahjong-triple-zen",
+    "relax-tap-puzzle",
+    "rock-block-saga",
+    "triple-solitaire-fusion",
+    "word-quest",
+    "word-search",
+    "ultimate-distance-challenge",
+    "flying-santa",
+    "motor-blaze",
+    "just-move-it",
+    "numeric-chaos",
+    "piramide-mental",
+    "grhs3d"
   ]
 };
 

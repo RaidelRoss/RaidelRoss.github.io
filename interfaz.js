@@ -231,6 +231,8 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.35]}).observe($('#job'));
 
 const categories=['Todos','Backend','Web','3D','SDK','Herramientas','Automatización','Datos','Videojuegos'];
+const catalogRank=new Map(home.catalog.map((id,index)=>[id,index]));
+const rankOf=p=>catalogRank.get(p.id)??Infinity;
 const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let filter='Todos',scope=null;
 function filterButtons(){
@@ -239,12 +241,12 @@ function filterButtons(){
 filterButtons();
 function drawGrid(){
   const q=normalize($('#query').value.trim());
-  const list=projects.filter((p,i)=>{
+  const list=projects.filter(p=>{
     if(scope && !belongsTo(p,scope))return false;
     if(filter!=='Todos'&&!p.tags.includes(filter))return false;
     const words=normalize([p.name,p.skill,p.tech,p.studio,jobs[p.job]?.name,belongsTo(p,'indie')?jobs.indie.name:'',p.tags.map(t).join(' '),p.desc,p.role].join(' '));
     return q.split(/\s+/).every(term=>words.includes(term));
-  });
+  }).sort((a,b)=>rankOf(a)-rankOf(b));
   $('.filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===filter));
   $('#scope').hidden=!scope;
   $('#scope').innerHTML=scope?'<button aria-label="'+t('Quitar filtro de empresa')+'">'+jobs[scope].title+' ×</button>':'';
