@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://raidelross.github.io/">
+<meta name="robots" content="noindex">
 <meta name="description" content="Raidel Ross, senior software engineer in Madrid. Web, backend, 3D tools and games.">
 <meta name="theme-color" content="#101315">
 <title>Raidel Ross · Software Engineering</title>
@@ -267,10 +267,10 @@ input::placeholder{color:var(--soft)}
 <p class="bio"><span data-copy="Desarrollo aplicaciones web, servicios backend y herramientas 3D. También diseño videojuegos y la infraestructura que los conecta.">I build web apps, backend services and 3D tools. I also design games and the infrastructure that connects their players.</span></p>
 <div class="actions row"><a class="cta" href="#destacados"><span data-copy="Ver proyectos">View projects</span> <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="plain" href="#experiencia"><span data-copy="Mi trayectoria">My experience</span> <svg><use href="#next"/></svg></a></div>
 </div>
-<div class="showcase" role="group" aria-label="Areas of work" data-aria-label="Áreas de trabajo">
-<a id="openHero" href="#tarkin-rewards"><img id="shot" fetchpriority="high" src="media/ilustraciones/sistema.png" alt="Concept illustration of connected services" data-alt="Ilustración conceptual de servicios conectados"></a>
+<div class="showcase" role="group" aria-label="Project videos" data-aria-label="Vídeos de proyectos">
+<a id="openHero" href="#rolling-adventure"><video id="shot" muted playsinline preload="none" poster="media/clips/rolling-adventure.jpg" data-preview="rolling-adventure" aria-hidden="true"></video></a>
 <div class="fig row">
-<a id="caseHero" href="#tarkin-rewards" ></a>
+<a id="caseHero" href="#rolling-adventure"></a>
 <div class="slides row"><span class="shots"></span><button class="round playback" id="heroPause" aria-label="Pause slideshow" data-aria-label="Pausar portada"></button><button class="round" id="back" aria-label="Previous slide" data-aria-label="Área anterior"><svg><use href="#prev"/></svg></button><button class="round" id="forward" aria-label="Next slide" data-aria-label="Área siguiente"><svg><use href="#next"/></svg></button></div>
 </div></div></section>
 <section id="experiencia" aria-labelledby="expTitle">
@@ -310,6 +310,7 @@ input::placeholder{color:var(--soft)}
 <dialog id="detail" aria-labelledby="detailTitle"><div class="closeBar"><button class="round close" aria-label="Close details" data-aria-label="Cerrar ficha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="body"></div></dialog>
 
 <script src="proyectos.js"></script>
+<script src="videos.js"></script>
 <script src="interfaz.js"></script>
 <script src="motion.js"></script>
 </body>

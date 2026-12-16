@@ -27,8 +27,9 @@ const findProject = id=>projects.find(p=>p.id===id);
 const dialog=$('#detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let slide=0, heroTimer=0, heroOn=!reduce.matches, labOn=!reduce.matches, heroVisible=false;
+let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer, rotateSamples;
 const seenClips=new Set();
-const clipTag=(clip,attrs='')=>'<video muted playsinline loop preload="none" '+attrs+' poster="media/clips/'+clip+'.jpg" src="media/clips/'+clip+'.mp4"></video>';
+const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" poster="media/clips/'+clip+'.jpg" data-preview="'+clip+'"></video>';
 function playbackLabel(button,on,name){
   button.innerHTML=icon(on?'pause':'play')+(name==='vídeos'?t(on?'Pausar vídeos':'Reproducir'):'');
   button.setAttribute('aria-label',t((on?'Pausar ':'Reproducir ')+name));
@@ -36,6 +37,7 @@ function playbackLabel(button,on,name){
 function playClip(v,on){
   if(!v)return;
   if(!on){v.pause();return}
+  if(v.dataset.preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
   v.muted=true;
   if(v.paused)v.play().catch(()=>{});
 }
@@ -44,36 +46,35 @@ function syncMotion(){
   const advance=live&&heroVisible&&heroOn;
   clearTimeout(heroTimer);
   const clip=$('#openHero video#shot');
+  if(advance && clip.ended) return moveHero(1);
   playClip(clip,advance);
-  if(advance)heroTimer=setTimeout(()=>moveHero(1),clip?9300:6200);
+  // Keep the poster carousel usable when the browser blocks playback.
+  if(advance)heroTimer=setTimeout(()=>{
+    if(clip.paused || clip.error || clip.readyState<3)moveHero(1);
+  },12000);
   document.querySelectorAll('#mosaic video').forEach(v=>playClip(v,live&&labOn&&seenClips.has(v)));
   playbackLabel($('#heroPause'),heroOn,'portada');
   playbackLabel($('#labPause'),labOn,'vídeos');
+  syncSamples();
 }
 let originCard=null;
 function moveHero(step) {
   slide=(slide+step+home.hero.length)%home.hero.length;
   const [id,area,video]=home.hero[slide];
-  const p=findProject(id), clip=video||p.clips?.[0][0];
-  const art=p.illustration;
+  const p=findProject(id)||getStudy(id), clip=video||p.clip||p.clips[0][0];
   const box=$('#openHero');
   box.href=$('#caseHero').href='#'+id;
   box.setAttribute('aria-label',say('Ver ','View ')+p.name);
-  box.dataset.clip=clip||'';
-  const first=box.dataset.ready!=='yes';
-  box.dataset.ready='yes';
-  if(step!==0||(first && id!=='tarkin-rewards')){
-    const last=box.lastElementChild;
-    const frame=document.createElement(clip?'video':'img');
-    if(clip){
-      frame.muted=true;frame.loop=true;frame.playsInline=true;frame.preload='none';
-      frame.poster='media/clips/'+clip+'.jpg';
-      frame.src='media/clips/'+clip+'.mp4';
-      frame.setAttribute('aria-hidden','true');
-    }else{
-      frame.src=art||p.cover;
-      frame.alt=p.name;
-    }
+  box.dataset.clip=clip;
+  const last=$('#shot');
+  if(last.dataset.preview!==clip){
+    const frame=document.createElement('video');
+    frame.muted=true;frame.playsInline=true;frame.preload='none';
+    frame.poster='media/clips/'+clip+'.jpg';
+    frame.dataset.preview=clip;
+    frame.setAttribute('aria-hidden','true');
+    last.onended=null;
+    last.pause();
     last.removeAttribute('id');
     last.classList.add('leaving');
     box.append(frame);
@@ -81,10 +82,11 @@ function moveHero(step) {
     if(reduce.matches)last.remove();
     else {
       frame.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:690,easing:'cubic-bezier(.22,.72,.28,1)'});
-      setTimeout(()=>{playClip(last.matches('video')?last:null,false);last.remove()},720);
+      setTimeout(()=>last.remove(),720);
     }
   }
-  $('#caseHero').innerHTML='<b>'+t(area)+' '+icon('out')+'</b><span>'+p.name+' · '+t(clip?'Vídeo':art?'Ilustración conceptual':'Portada original')+'</span>';
+  $('#shot').onended=syncMotion;
+  $('#caseHero').innerHTML='<b>'+p.name+' '+icon('out')+'</b><span>'+t(area)+'</span>';
   $('.shots').textContent=count(slide,home.hero.length);
   $('.showcase').dataset.item=id;
   if(step && !reduce.matches)$('#caseHero').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:460});
@@ -96,12 +98,12 @@ $('#forward').onclick=()=>moveHero(1);
 $('#heroPause').onclick=()=>{heroOn=!heroOn;syncMotion()};
 $('#labPause').onclick=()=>{labOn=!labOn;syncMotion()};
 document.addEventListener('visibilitychange',syncMotion);
-reduce.addEventListener('change',()=>{heroOn=labOn=!reduce.matches;syncMotion()});
+reduce.addEventListener('change',()=>{heroOn=labOn=samplesOn=!reduce.matches;syncMotion()});
 const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
   const s=getStudy(id);
-  const visual=s.clip?clipTag(s.clip,'aria-hidden="true"'):'<img loading="lazy" src="media/clips/'+s.image+'" alt="">';
+  const visual=s.clip?clipTag(s.clip):'<img loading="lazy" src="media/clips/'+s.image+'" alt="">';
   return '<a class="study" href="#'+s.id+'" style="--aspect:'+s.ratio+'"><div class="frame">'+visual+
     '<span class="expand">'+icon('out')+'</span>'+(s.clip?'':'<span class="artmark">'+t('Captura')+'</span>')+'</div>'+
     '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a>';
@@ -124,7 +126,7 @@ document.querySelectorAll('#mosaic video').forEach(v=>observeLab.observe(v));
 moveHero(0);
 
 function studyDetail(s){
-  const media=s.clip ? clipTag(s.clip,'controls preload="metadata" aria-label="'+s.name+'"') :
+  const media=s.clip ? '' :
     '<img src="media/clips/'+s.image+'" alt="'+t('Gelatin en Android')+'">';
   return '<div class="studyDetail">'+media+'</div><div class="details"><div class="kicker">Lab · '+s.tags+
     '</div><h2 id="detailTitle">'+s.name+'</h2><p>'+s.desc+'</p>'+
@@ -153,7 +155,7 @@ function card(p,compact=false) {
   const pictures=tall?p.media.slice(0,3):[compact && p.id==='tarkin-rewards'?p.cover:p.illustration||(p.id==='rumble-racers'?p.media[0]:p.cover)];
   return '<a class="card" href="#'+p.id+'"><span class="cover'+(tall?' tall':'')+'">'+
     pictures.map(src=>'<img alt="" loading="lazy" src="'+src+'">').join('')+
-    (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':p.clips?'<span class="clipMark">'+icon('play')+'</span>':'')+
+    (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':!compact&&p.clips?'<span class="clipMark">'+icon('play')+'</span>':'')+
     '</span><h3>'+p.name+icon('out')+'</h3>'+(compact?'':'<p>'+p.skill+'</p>')+'</a>';
 }
 const jobTabs=$('.employers');
@@ -164,16 +166,56 @@ let currentJob="kimia";
 function belongsTo(p,id) {
   return id==='indie' ? Boolean(jobs[p.job]?.own) : p.job===id;
 }
+function syncSamples(){
+  clearTimeout(samplesTimer);
+  const pause=$('#samplesPause');
+  if(!pause)return;
+  playbackLabel(pause,samplesOn,'proyectos');
+  const samples=$('#job .samples');
+  samples.setAttribute('aria-live',samplesOn?'off':'polite');
+  if(samplesOn&&samplesVisible&&!document.hidden&&!dialog.open&&
+      !samples.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&samples.matches(':hover'))){
+    samplesTimer=setTimeout(()=>rotateSamples(1),7000);
+  }
+}
+new IntersectionObserver(([entry])=>{
+  samplesVisible=entry.intersectionRatio>=.35;
+  syncSamples();
+},{threshold:[0,.35]}).observe($('#job'));
+
 function showJob(id) {
   currentJob=id;
-  const j=jobs[id], n=projects.filter(p=>belongsTo(p,id)).length;
+  const j=jobs[id], list=projects.filter(p=>belongsTo(p,id)), n=list.length;
+  // Show the curated selection first, then the remaining mobile games and other work.
+  const ordered=[...new Set([...j.ids,...list.filter(p=>portraits.has(p.id)).map(p=>p.id),...list.map(p=>p.id)])];
+  const total=Math.ceil(n/3);
+  let group=0;
+  const controls=total>1?'<div class="sampleNav slides row"><span id="samplesCount"></span>'+
+    '<button id="samplesPause" class="round playback"></button>'+
+    '<button id="samplesPrev" class="round" aria-label="'+t('Proyectos anteriores')+'">'+icon('prev')+'</button>'+
+    '<button id="samplesNext" class="round" aria-label="'+t('Proyectos siguientes')+'">'+icon('next')+'</button></div>':'';
   jobTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.job===id));
   $('#job').innerHTML='<div class="jobcopy"><div class="date">'+j.date+'</div><h3>'+j.title+'</h3><div class="position">'+j.role+'</div><p>'+j.copy+'</p>'+
     '<button id="jobAll">'+(n===1?t('Ver proyecto'):say('Ver los '+n+' proyectos','View all '+n+' projects'))+' '+icon('next')+'</button></div>'+
-    '<div class="samples size'+j.ids.length+'">'+j.ids.map(k=>card(findProject(k),true)).join('')+'</div>';
-  if(!reduce.matches)document.querySelectorAll('#job .card').forEach((el,i)=>el.animate(
-    [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
-    {duration:480,delay:i*65,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+    '<div class="jobGallery"><div class="samples size'+Math.min(n,3)+'"></div>'+controls+'</div>';
+  const samples=$('#job .samples');
+  rotateSamples=step=>{
+    group=(group+step+total)%total;
+    samples.innerHTML=ordered.slice(group*3,group*3+3).map(k=>card(findProject(k),true)).join('');
+    if(total>1)$('#samplesCount').textContent=count(group,total);
+    if(!reduce.matches)Array.from(samples.children).forEach((el,i)=>el.animate(
+      [{opacity:0,transform:step?'translateX('+step*18+'px)':'translateY(14px)'},{opacity:1,transform:'none'}],
+      {duration:420,delay:i*50,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+    syncSamples();
+  };
+  if(total>1){
+    $('#samplesPause').onclick=()=>{samplesOn=!samplesOn;syncSamples()};
+    $('#samplesPrev').onclick=()=>rotateSamples(-1);
+    $('#samplesNext').onclick=()=>rotateSamples(1);
+    for(const ev of ['pointerenter','pointerleave','focusin','focusout'])samples.addEventListener(ev,()=>queueMicrotask(syncSamples));
+    enableSwipe(samples,rotateSamples);
+  }
+  rotateSamples(0);
   $('#jobAll').onclick=()=>{
     if(n===1){ location.hash=j.ids[0];return; }
     filter='Todos';scope=id;$('#query').value='';drawGrid();
@@ -240,7 +282,8 @@ function details(p) {
   const type = portraits.has(p.id) || p.id==='tarkin-rewards' ? 'phone' :
     (['vertex','indie'].includes(p.job) ? 'legacy' : '');
   const store = t(p.id==='rolling-adventure' ? 'Ver en Steam' : p.id==='coliseum' ? 'Ver en Videojuegos Cuba' : 'Ver en Google Play');
-  const films = p.videos.map(v=>external(v.url,icon('play')+v.title+'<span>YouTube'+(v.duration?' · '+v.duration:'')+'</span>')).join('');
+  const films = p.videos.filter(v=>!localTrailers.has(new URL(v.url).searchParams.get('v')))
+    .map(v=>external(v.url,icon('play')+v.title+'<span>YouTube'+(v.duration?' · '+v.duration:'')+'</span>')).join('');
   const choices=p.clips?'<div class="clipSwitch" role="group" aria-label="'+t('Contenido del proyecto')+'">'+p.clips.map(([id,title])=>'<button data-clip="'+id+'">'+title+'</button>').join('')+'<button data-clip="">'+t('Capturas')+'</button></div>':'';
   return choices+'<div class="player" hidden></div><div class="stage '+type+'"><button data-zoom aria-label="'+t('Ampliar imagen')+'"><img alt=""></button></div>'+
     '<div class="row galleryBar">'+
@@ -256,14 +299,62 @@ function details(p) {
     (films?'<div class="films">'+films+'</div>':'')+
     (p.id==='coliseum'?'<div class="footnote">'+t('Vídeos de terceros publicados por Canal Habana y Javier Cordovés.')+'</div>':'')+'</div>';
 }
+function releaseVideo(container){
+  const video=container.querySelector('video');
+  if(!video)return;
+  video.onerror=null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.remove();
+}
+function openVideo(container,clip,title){
+  if(!dialog.open || !clip)return;
+  releaseVideo(container);
+  const full=fullVideos[clip];
+  const shortURL='media/clips/'+clip+'.mp4';
+  const video=document.createElement('video');
+  video.controls=true;
+  video.addEventListener('loadedmetadata',()=>{
+    video.classList.toggle('portraitClip',video.videoHeight>video.videoWidth);
+  });
+  video.playsInline=true;
+  video.muted=true;
+  video.preload='none';
+  video.poster='media/clips/'+clip+'.jpg';
+  video.setAttribute('aria-label',title);
+  const message=document.createElement('span');
+  message.className='videoMessage';
+  message.setAttribute('role','status');
+  message.hidden=true;
+  container.replaceChildren(video,message);
+  function loadVideo(isFull){
+    video.loop=!isFull;
+    video.onerror=()=>{
+      if(!dialog.open||video.parentNode!==container)return;
+      message.hidden=false;
+      if(isFull){
+        message.textContent=say('Vídeo completo no disponible. Mostrando el avance.','Full video unavailable. Showing the preview.');
+        loadVideo(false);
+      }else{
+        message.textContent=say('El vídeo no está disponible.','Video unavailable.');
+      }
+    };
+    video.src=isFull?'media/full/'+encodeURIComponent(full):shortURL;
+    if(!reduce.matches&&!document.hidden)playClip(video,true);
+  }
+  loadVideo(Boolean(full));
+}
 function switchMedia(clip){
   const player=$('.player');
-  playClip(player.querySelector('video'),false);
+  if(clip && player.dataset.current===clip && player.querySelector('video'))return;
+  releaseVideo(player);
+  player.replaceChildren();
+  player.dataset.current=clip;
   player.hidden=!clip;
   $('.stage').hidden=$('.galleryBar').hidden=!!clip;
-  player.innerHTML=clip?clipTag(clip,'controls preload="metadata" aria-label="'+active.name+'"'):'';
   document.querySelectorAll('.clipSwitch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===clip));
-  if(clip)playClip(player.querySelector('video'),!reduce.matches);
+  if(clip)openVideo(player,clip,active.name);
 }
 function profile() {
   return '<div class="details"><div class="kicker">'+t(bio.type)+'</div><h2 id="detailTitle">'+bio.name+
@@ -273,7 +364,7 @@ function route() {
   const hash = location.hash.slice(1);
   active = projects.find(p=>p.id===hash);
   const study=getStudy(hash);
-  playClip(dialog.querySelector('video'),false);
+  releaseVideo(dialog);
   if (!active && !study && hash!=='perfil') {
     previousHash = location.hash;
     if (dialog.open) dialog.close();
@@ -296,11 +387,6 @@ function route() {
       showPhoto(0);
     };
     showPhoto(0);
-    if(active.clips){
-      $('.clipSwitch').onclick=e=>{if(e.target.dataset.clip!==undefined)switchMedia(e.target.dataset.clip)};
-      const preferred=$('#openHero').hash==='#'+active.id?$('#openHero').dataset.clip:'';
-      switchMedia(preferred||active.clips[0][0]);
-    }
     enableSwipe($('[data-zoom]'),showPhoto);
     $('#prevPic').onclick = ()=>showPhoto(-1);
     $('#nextPic').onclick = ()=>showPhoto(1);
@@ -311,17 +397,21 @@ function route() {
     };
   }
 
-  if (!dialog.open) {
-    dialog.showModal();
-    animateDetail(false);
-  }
+  const opening=!dialog.open;
+  if(opening)dialog.showModal();
   syncMotion();
-  if(study?.clip)playClip(dialog.querySelector("video"),!reduce.matches);
+  if(active?.clips){
+    $('.clipSwitch').onclick=e=>{if(e.target.dataset.clip!==undefined)switchMedia(e.target.dataset.clip)};
+    const preferred=$('#openHero').hash==='#'+active.id?$('#openHero').dataset.clip:'';
+    switchMedia(preferred||active.clips[0][0]);
+  }
+  if(study?.clip)openVideo($('.studyDetail'),study.clip,study.name);
+  if(opening)animateDetail(false);
   dialog.scrollTop = 0;
 }
 dialog.addEventListener('close',()=>{
   if(dialog.open)return;
-  playClip(dialog.querySelector('video'),false);
+  releaseVideo(dialog);
   syncMotion();
 });
 let leavingDetail=false;

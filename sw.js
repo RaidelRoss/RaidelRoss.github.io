@@ -1,8 +1,8 @@
-
+// Increment this release ID when updating portfolio assets.
 const family='ross-portfolio-'+new URL(self.registration.scope).pathname+'-';
-const cacheName=family+'v7.1';
+const cacheName=family+'v8.3';
 const base=self.registration.scope;
-const shell=['index.html','home.css','motion.css','language.js','proyectos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/ilustraciones/sistema.png'];
+const shell=['index.html','home.css','motion.css','language.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.jpg'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const store=await caches.open(cacheName);
@@ -48,6 +48,9 @@ self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET'||!req.url.startsWith(base))return;
   const rel=req.url.slice(base.length).split('?')[0]||'index.html';
+  // Leave full-length playback, seeking and HTTP caching to the browser.
+  // The byte slicing below is deliberately limited to small preview clips.
+  if(rel.startsWith('media/full/') || (rel.endsWith('.mp4') && !rel.startsWith('media/clips/')))return;
   const media=rel.startsWith('media/')&&/\.(?:png|jpg|webp|mp4|woff2)$/i.test(rel);
   if(!media&&!shell.includes(rel))return;
   event.respondWith((async()=>{

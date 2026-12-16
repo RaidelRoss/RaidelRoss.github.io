@@ -1,4 +1,4 @@
-
+/* Header, reading progress and bilingual navigation */
 html{scroll-padding-top:95px}
 #inicio{scroll-margin:0}
 body{overflow-x:clip}
@@ -31,12 +31,11 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 .employers button,.filters button{transition:background .22s,border-color .22s,color .22s}
 #job>*{animation-duration:.42s}
 .samples .card h3{line-height:1.26}
-
+/* Light and depth */
 .showcase{position:relative;isolation:isolate;--tone:#53ecce;--aux:#fc883e}
-.showcase[data-item="grhs3d"]{--tone:#ffc487;--aux:#92dbbb}
+.showcase[data-item="rumble-racers"]{--tone:#61cbff;--aux:#ff8761}
 .showcase[data-item="stumble-cars"]{--tone:#33caf9;--aux:#ff763b}
-.showcase[data-item="build-launcher"]{--tone:#ff7f2a;--aux:#77c7da}
-.showcase[data-item="bigquery"]{--tone:#00e3c2;--aux:#ffa244}
+.showcase[data-item="fravity"]{--tone:#87bcff;--aux:#ae96ff}
 .showcase[data-item="rolling-adventure"]{--tone:#649dff;--aux:#78df6d}
 .showcase[data-item="coliseum"]{--tone:#ffc077;--aux:#e64245}
 .showcase::before,.showcase::after{content:'';pointer-events:none;position:absolute;inset:5% -1% 22% 12%;background-color:var(--tone);transition:background-color .85s;filter:blur(66px);opacity:.14;border-radius:50%;z-index:-1}

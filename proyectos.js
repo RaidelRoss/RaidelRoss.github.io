@@ -1,4 +1,4 @@
-
+// Edita estos tres listados para cambiar la selección y el orden de la portada.
 const home = {
   "featured": [
     "tarkin-rewards",
@@ -12,35 +12,11 @@ const home = {
     "rumble-racers"
   ],
   "hero": [
-    [
-      "tarkin-rewards",
-      "Backend y SDK"
-    ],
-    [
-      "grhs3d",
-      "Visualización 3D"
-    ],
-    [
-      "stumble-cars",
-      "Multijugador"
-    ],
-    [
-      "build-launcher",
-      "Automatización"
-    ],
-    [
-      "bigquery",
-      "Análisis de datos"
-    ],
-    [
-      "rolling-adventure",
-      "Diseño de niveles"
-    ],
-    [
-      "coliseum",
-      "Liderazgo técnico",
-      "coliseum-android"
-    ]
+    ["rolling-adventure", "Diseño de niveles"],
+    ["stumble-cars", "Multijugador"],
+    ["coliseum", "Liderazgo técnico", "coliseum-android"],
+    ["rumble-racers", "Conducción 3D"],
+    ["fravity", "Lab · Plataformas"]
   ],
   "lab": [
     "bote-blender",
@@ -125,6 +101,7 @@ const sourceProjects = [
   },
   {
     "id": "stumble-cars",
+    "clips": [["stumble-cars", "Tráiler"]],
     "name": "Stumble Cars",
     "studio": "Tarkin Studios",
     "skill": "Multijugador · Cliente y servidor",
@@ -252,6 +229,10 @@ const sourceProjects = [
     "clips": [
       [
         "rolling-adventure",
+        "Tráiler"
+      ],
+      [
+        "rolling-level",
         "Partida"
       ],
       [
@@ -379,6 +360,7 @@ const sourceProjects = [
   },
   {
     "id": "rumble-racers",
+    "clips": [["rumble-racers", "Tráiler"], ["rumble-city", "Segundo tráiler"]],
     "name": "Rumble Racers",
     "studio": "Tarkin Studios",
     "skill": "Conducción 3D · Tráfico",
@@ -468,6 +450,7 @@ const sourceProjects = [
   },
   {
     "id": "arrow-path",
+    "clips": [["arrow-path", "Tráiler"]],
     "name": "Arrow Path",
     "studio": "Tarkin Studios",
     "skill": "Generación de niveles",
@@ -499,6 +482,7 @@ const sourceProjects = [
   },
   {
     "id": "rock-block-saga",
+    "clips": [["rock-block-saga", "Tráiler"]],
     "name": "Rock Block Saga",
     "studio": "Tarkin Studios",
     "skill": "Lógica de tablero · Puntuación",
@@ -538,6 +522,7 @@ const sourceProjects = [
   },
   {
     "id": "mahjong-triple-zen",
+    "clips": [["mahjong-triple-zen", "Tráiler"]],
     "name": "Mahjong Triple Zen",
     "studio": "Tarkin Studios",
     "skill": "Editor de niveles · Puzles",
@@ -571,6 +556,7 @@ const sourceProjects = [
   },
   {
     "id": "word-quest",
+    "clips": [["word-quest", "Tráiler"]],
     "name": "Word Quest",
     "studio": "Tarkin Studios",
     "skill": "Crucigramas · Interacción",
@@ -604,6 +590,7 @@ const sourceProjects = [
   },
   {
     "id": "fruit-match-fusion",
+    "clips": [["fruit-match-fusion", "Tráiler"]],
     "name": "Fruit Match Fusion",
     "studio": "Tarkin Studios",
     "skill": "Generación de tableros",
@@ -641,6 +628,7 @@ const sourceProjects = [
   },
   {
     "id": "triple-solitaire-fusion",
+    "clips": [["triple-solitaire-fusion", "Tráiler"]],
     "name": "Triple Solitaire Fusion",
     "studio": "Tarkin Studios",
     "skill": "Cartas · Lógica de niveles",
@@ -673,6 +661,7 @@ const sourceProjects = [
   },
   {
     "id": "relax-tap-puzzle",
+    "clips": [["relax-tap-puzzle", "Tráiler"]],
     "name": "Relax Tap Puzzle",
     "studio": "Tarkin Studios",
     "skill": "Puzles · Procesamiento de imágenes",
@@ -705,6 +694,7 @@ const sourceProjects = [
   },
   {
     "id": "word-search",
+    "clips": [["word-search", "Tráiler"]],
     "name": "Word Search Puzzle Hunt",
     "studio": "Tarkin Studios",
     "skill": "Generación de palabras",
@@ -850,8 +840,8 @@ const sourceJobs = {
     "date": "2022 — Actualidad",
     "copy": "Desarrollo servicios web y un SDK de recompensas para varios juegos. También trabajo en la simulación multijugador y en las herramientas que usamos para crear niveles.",
     "ids": [
-      "tarkin-rewards",
       "stumble-cars",
+      "rumble-racers",
       "mahjong-triple-zen"
     ]
   },
