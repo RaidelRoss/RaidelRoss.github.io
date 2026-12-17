@@ -1,5 +1,5 @@
 'use strict';
-const siteVersion='9.7.0';
+const siteVersion='9.7.1';
 const versionLabel=document.createElement('small');
 versionLabel.className='version';
 versionLabel.textContent='v'+siteVersion;

@@ -85,7 +85,8 @@ nav{gap:clamp(18px,2.4vw,36px)}
  #mosaic{grid-template-columns:1fr 1fr;gap:18px 12px}
  .study:first-child,.study:last-child{grid-row:1;grid-column:auto}
  .study:nth-child(2),.study:nth-child(3){grid-column:span 2}
- .study:first-child .frame,.study:last-child .frame{aspect-ratio:9/18;background:#bcbebd}
+ .study:first-child .frame,.study:last-child .frame{aspect-ratio:9/20}
+ .study:is(:first-child,:last-child) .frame :is(img,video){object-fit:cover}
  .studyText{align-items:flex-start;flex-direction:column;gap:0}
  .studyText h3{font-size:18px}.studyText span{font-size:13px}
  .expand{width:29px;height:29px;top:7px;right:7px}
