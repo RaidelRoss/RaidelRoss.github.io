@@ -56,9 +56,15 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 .study::before{content:'';position:absolute;inset:9% 5% 16%;border-radius:26%;background:var(--glow);filter:blur(28px);opacity:.25;z-index:-1;transition:opacity .3s}
 .study:nth-child(1){--glow:#659c81}.study:nth-child(2){--glow:#175dff}.study:nth-child(3){--glow:#bed6d3}.study:nth-child(4){--glow:#fa5799}
 .frame{outline:1px solid #ffffff19;outline-offset:-1px}
-.frame video,.frame img{transition:transform .52s cubic-bezier(.2,.8,.2,1)}
+.frame video,.frame img{transition:transform .52s cubic-bezier(.2,.8,.2,1),opacity .32s ease}
 .expand{transition:color .25s,background .25s}
-.entry img{transition:transform .35s}
+.entry img,.cover img{transition:transform .35s ease,opacity .32s ease}
+#openHero .previewStill,#openHero video{transition:opacity .32s ease}
+.frame video{position:absolute;inset:0}
+#openHero,.cover,.frame,.entryThumb{background-color:#171e21}
+img.waitingImage,img.failedImage,video[data-preview]:not(.hasFrames){opacity:0!important}
+.previewStill{pointer-events:none}
+#openHero .previewStill.leaving:has(+video.hasFrames){visibility:hidden}
 .entry:hover img{transform:scale(1.05)}
 @media(hover:hover) and (pointer:fine){
  #mosaic:has(.study:hover) .study:not(:hover){opacity:.67;filter:saturate(.72)}

@@ -58,7 +58,8 @@ nav{gap:clamp(18px,2.4vw,36px)}
 /* Índice */
 .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .entry{display:flex;gap:18px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
-.entry img{display:block;width:96px;height:58px;object-fit:cover;background:#202529;border-radius:7px}
+.entryThumb{display:block;flex:none;width:96px;height:58px;background:#202529;border-radius:7px;overflow:hidden}
+.entry img{display:block;width:100%;height:100%;object-fit:cover}
 .entry img[src*="tarkin-rewards"]{object-fit:contain;background:#116db4;padding:8px}
 .entry img[src*="just-move-it"]{object-position:center}
 .entry h3{font-size:19px;letter-spacing:-.035em;font-weight:500;line-height:1.2}
@@ -72,7 +73,7 @@ nav{gap:clamp(18px,2.4vw,36px)}
  nav{gap:18px;font-size:14px}
  .outline{padding:8px 12px}
  .studyText h3{font-size:18px}.studyText span{font-size:12px}
- .directory{gap:0 22px}.entry img{width:78px;height:54px}.entry{gap:10px}
+ .directory{gap:0 22px}.entryThumb{width:78px;height:54px}.entry{gap:10px}
  .entry h3{font-size:17px}.entry p{font-size:13px}
 }
 @media(max-width:790px){
@@ -89,7 +90,7 @@ nav{gap:clamp(18px,2.4vw,36px)}
  .studyText h3{font-size:18px}.studyText span{font-size:13px}
  .expand{width:29px;height:29px;top:7px;right:7px}
  .directory{grid-template-columns:1fr}
- .entry{gap:13px;padding:13px 0}.entry img{width:78px;height:56px}
+ .entry{gap:13px;padding:13px 0}.entryThumb{width:78px;height:56px}
  .entry h3{font-size:17px}.entry p{font-size:13px;margin-top:3px}
  .clipSwitch button{font-size:13px;padding:8px 10px}
  #contacto .local{font-size:14px}
@@ -107,6 +108,6 @@ nav{gap:clamp(18px,2.4vw,36px)}
 @media(max-width:370px){
  nav{gap:11px}nav .outline{padding:7px 10px}
  .slides .round{width:29px;height:29px}
- .entry img{width:63px;height:49px}.entry{gap:10px}
+ .entryThumb{width:63px;height:49px}.entry{gap:10px}
  .entry h3{font-size:16px}.entry p{font-size:12px}
 }

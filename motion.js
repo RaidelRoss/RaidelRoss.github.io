@@ -36,11 +36,10 @@ const reveal=new IntersectionObserver(entries=>{
     reveal.unobserve(entry.target);
     if(reduce.matches)continue;
     entry.target.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{
-      duration:560,easing:'cubic-bezier(.15,.72,.25,1)',fill:'backwards',delay:Number(entry.target.dataset.delay||0)});
+      duration:560,easing:'cubic-bezier(.15,.72,.25,1)',fill:'backwards'});
   }
-},{rootMargin:'0px 0px -3% 0px'});
-for(const el of document.querySelectorAll('.sectionHead,#job,.study,.filters,.directory,#contacto')){
-  if(el.matches('.study'))el.dataset.delay=String([...el.parentNode.children].indexOf(el)*70);
+},{rootMargin:'0px 0px 80px 0px'});
+for(const el of document.querySelectorAll('.sectionHead,#job,#mosaic,.filters,.directory,#contacto')){
   reveal.observe(el);
 }
 

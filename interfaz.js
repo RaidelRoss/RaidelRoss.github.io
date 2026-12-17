@@ -1,5 +1,5 @@
 'use strict';
-const siteVersion='9.6.1';
+const siteVersion='9.7.0';
 const versionLabel=document.createElement('small');
 versionLabel.className='version';
 versionLabel.textContent='v'+siteVersion;
@@ -36,6 +36,48 @@ let slide=0, heroTimer=0, heroOn=!reduce.matches&&!saveData, labOn=heroOn, heroV
 let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
 const posterFor=clip=>'media/clips/'+clip+'.webp';
+// Decode related images together. One slow request should not hold the group forever.
+function revealImages(images){
+  if(!images.length)return;
+  const pending=new Set(images);
+  let released=false;
+  const show=image=>{
+    if(!image.isConnected)return;
+    image.classList.remove('waitingImage');
+    if(!image.naturalWidth){
+      image.classList.add('failedImage');
+    }
+  };
+  const release=()=>{
+    released=true;
+    for(const image of images)if(!pending.has(image))show(image);
+  };
+  const timer=setTimeout(release,1400);
+  for(const image of images){
+    image.classList.add('waitingImage');
+    const done=()=>{
+      if(!pending.delete(image))return;
+      if(released)show(image);
+      else if(!pending.size){clearTimeout(timer);release()}
+    };
+    if(image.decode)image.decode().then(done,done);
+    else if(image.complete)done();
+    else {image.onload=done;image.onerror=done}
+  }
+}
+// A separate still stays visible until the video actually starts rendering.
+function setStill(video,priority){
+  const still=new Image();
+  still.className='previewStill';
+  still.alt='';
+  still.fetchPriority=priority;
+  still.decoding='async';
+  still.src=posterFor(video.dataset.preview);
+  video.classList.remove('hasFrames');
+  video.before(still);
+  video.onplaying=()=>video.classList.add('hasFrames');
+  return still;
+}
 const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" data-preview="'+clip+'"></video>';
 function playbackLabel(button,on,name){
   button.innerHTML=icon(on?'pause':'play')+(name==='vídeos'?t(on?'Pausar vídeos':'Reproducir'):'');
@@ -140,25 +182,30 @@ function moveHero(step) {
     playClip(last,false);
     last.removeAttribute('src');
     last.dataset.preview=clip;
-    last.poster=posterFor(clip);
+    last.previousElementSibling.remove();
+    last.removeAttribute('poster');
     last.load();
   }else if(last.dataset.preview!==clip){
     const frame=document.createElement('video');
     frame.muted=true;frame.playsInline=true;frame.preload='none';
-    frame.poster=posterFor(clip);
     frame.dataset.preview=clip;
     frame.setAttribute('aria-hidden','true');
     last.onended=null;
     playClip(last,false);
     last.removeAttribute('id');
+    const oldStill=last.previousElementSibling;
     last.classList.add('leaving');
+    oldStill.classList.add('leaving');
     box.append(frame);
     frame.id='shot';
-    if(reduce.matches)last.remove();
+    const removeOld=()=>{last.remove();oldStill.remove()};
+    if(reduce.matches)removeOld();
     else {
-      frame.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:690,easing:'cubic-bezier(.22,.72,.28,1)'});
-      setTimeout(()=>last.remove(),720);
+      setTimeout(removeOld,720);
     }
+  }
+  if(!$('#shot').previousElementSibling?.classList.contains('previewStill')){
+    revealImages([setStill($('#shot'),'high')]);
   }
   $('#shot').onended=syncMotion;
   $('#caseHero').innerHTML='<b>'+p.name+' '+icon('out')+'</b><span>'+t(area)+'</span>';
@@ -213,11 +260,13 @@ const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
   const s=getStudy(id);
-  const visual=s.clip?clipTag(s.clip):'<img loading="lazy" decoding="async" src="media/lab/'+s.image+'" alt="">';
+  const visual=s.clip?clipTag(s.clip):'<img fetchpriority="low" decoding="async" src="media/lab/'+s.image+'" alt="">';
   return '<div class="study" style="--aspect:'+s.ratio+'"><a href="#'+s.id+'"><div class="frame">'+visual+
     '<span class="expand">'+icon('out')+'</span>'+(s.clip?'':'<span class="artmark">'+t('Captura')+'</span>')+'</div>'+
     '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a></div>';
 }).join('');
+  for(const video of document.querySelectorAll('#mosaic video'))setStill(video,'low');
+  revealImages([...document.querySelectorAll('#mosaic .frame img')]);
 }
 buildLab();
 const observeHero=new IntersectionObserver(entries=>{
@@ -249,7 +298,6 @@ function syncLab(live=!document.hidden&&!dialog.open,immediate=false){
 const observeLab=new IntersectionObserver(entries=>{
   for(const entry of entries){
     const video=entry.target;
-    if(entry.isIntersecting&&!video.poster)video.poster=posterFor(video.dataset.preview);
     if(entry.isIntersecting&&entry.intersectionRatio>=.1)seenClips.add(video);
     else seenClips.delete(video);
   }
@@ -270,14 +318,14 @@ function projectCover(p){
   return p.id==="rumble-racers"?p.media[0]:p.cover||p.illustration;
 }
 function rowCard(p){
-  return '<a class="entry" href="#'+p.id+'"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="media/catalog/'+p.id+'.webp">'+
+  return '<a class="entry" href="#'+p.id+'"><span class="entryThumb"><img decoding="async" fetchpriority="low" alt="" src="media/catalog/'+p.id+'.webp"></span>'+
     '<div><h3>'+p.name+'</h3><p>'+p.skill+'</p></div>'+icon('out')+'</a>';
 }
 function jobCard(p) {
   const tall=portraits.has(p.id);
   const pictures=tall?p.media.slice(0,3):[projectCover(p)];
   return '<a class="card" href="#'+p.id+'"><span class="cover'+(tall?' tall':'')+'">'+
-    pictures.map(src=>'<img alt="" loading="lazy" decoding="async" data-src="'+src.replace('media/','media/jobs/').replace(/\.[^.]+$/,'.webp')+'">').join('')+
+    pictures.map(src=>'<img alt="" decoding="async" data-src="'+src.replace('media/','media/jobs/').replace(/\.[^.]+$/,'.webp')+'">').join('')+
     (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':'')+
     '</span><h3>'+p.name+icon('out')+'</h3></a>';
 }
@@ -316,7 +364,10 @@ function syncSamples(restart=false){
     clearTimeout(samplesTimer);
     samplesTimer=null;
   }
-  if(running&&!samplesTimer)samplesTimer=setTimeout(()=>rotateSamples(1),7000);
+  if(running&&!samplesTimer){
+    samplesTimer=setTimeout(()=>rotateSamples(1),7000);
+    if(!saveData)loadCurrentCards((currentPage+1)%experiencePages.length);
+  }
 }
 function rotateSamples(step){
   const total=experiencePages.length;
@@ -358,11 +409,14 @@ for(const el of [descriptions,samplePages]){
   enableSwipe(el,rotateSamples);
   for(const ev of ['pointerover','pointerout','focusin','focusout'])el.addEventListener(ev,()=>queueMicrotask(syncSamples));
 }
-function loadCurrentCards(){
-  for(const image of samplePages.children[currentPage].querySelectorAll('img[data-src]')){
+function loadCurrentCards(page=currentPage){
+  const images=[...samplePages.children[page].querySelectorAll('img[data-src]')];
+  for(const image of images){
+    image.fetchPriority=page===currentPage?'auto':'low';
     image.src=image.dataset.src;
     delete image.dataset.src;
   }
+  revealImages(images);
 }
 buildExperience();
 new IntersectionObserver(([entry])=>{
@@ -391,6 +445,8 @@ function drawGrid(){
   $('#scope').hidden=!scope;
   $('#scope').innerHTML=scope?'<button aria-label="'+t('Quitar filtro de empresa')+'">'+jobs[scope].title+' ×</button>':'';
   $('#grid').innerHTML=list.length?list.map(rowCard).join(''):'<p class="empty">'+t('No hay coincidencias.')+' <button id="clear">'+t('Limpiar filtros')+'</button></p>';
+  const thumbs=[...document.querySelectorAll('#grid .entryThumb img')];
+  for(let i=0;i<thumbs.length;i+=6)revealImages(thumbs.slice(i,i+6));
   $('#total').textContent=list.length===projects.length ? list.length : list.length+' / '+projects.length;
 
 }
