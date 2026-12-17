@@ -1,4 +1,9 @@
 'use strict';
+const siteVersion='9.6.1';
+const versionLabel=document.createElement('small');
+versionLabel.className='version';
+versionLabel.textContent='v'+siteVersion;
+document.querySelector('footer > span').append(versionLabel);
 translate();
 const $ = selector => document.querySelector(selector);
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
