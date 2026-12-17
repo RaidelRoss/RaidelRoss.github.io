@@ -34,7 +34,6 @@ const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries){
     if(!entry.isIntersecting)continue;
     reveal.unobserve(entry.target);
-    if(reduce.matches)continue;
     entry.target.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{
       duration:560,easing:'cubic-bezier(.15,.72,.25,1)',fill:'backwards'});
   }
@@ -52,7 +51,7 @@ function resetTilt(){
   hero.style.setProperty('--shine','0');
 }
 hero.addEventListener('pointermove',e=>{
-  if(reduce.matches||!hoverCapable.matches)return;
+  if(!hoverCapable.matches)return;
   cancelAnimationFrame(pointerFrame);
   pointerFrame=requestAnimationFrame(()=>{
     const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -61,10 +60,9 @@ hero.addEventListener('pointermove',e=>{
   });
 });
 hero.addEventListener('pointerleave',resetTilt);
-reduce.addEventListener('change',resetTilt);
 for(const button of document.querySelectorAll('.cta,.slides .round,.headerActions .outline')){
   button.addEventListener('pointermove',e=>{
-    if(reduce.matches||!hoverCapable.matches)return;
+    if(!hoverCapable.matches)return;
     const rect=button.getBoundingClientRect();
     button.style.translate=((e.clientX-rect.left-rect.width*.5)*.11)+'px '+((e.clientY-rect.top-rect.height*.5)*.13)+'px';
   });

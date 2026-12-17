@@ -78,17 +78,15 @@ img.waitingImage,img.failedImage{opacity:0!important}
 @keyframes mark{from{opacity:0;transform:translate(-12px,4px) skewX(-15deg)}to{opacity:1;transform:none}}
 @keyframes dot{from{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}to{transform:none;opacity:1}}
 @keyframes veil{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:no-preference){
- .logo path{animation:mark .64s cubic-bezier(.2,.8,.2,1) both}
- .logo path+path{animation-delay:.11s}
- .intro>*{animation:lift .67s cubic-bezier(.16,.85,.25,1) backwards}
- .intro h1{animation-delay:.08s}.intro .role{animation-delay:.15s}.intro .bio{animation-delay:.22s}.intro .actions{animation-delay:.29s}
- #nombre span{animation:dot .46s .55s both}
- .showcase{animation:lift .8s .13s backwards}
- dialog[open]::backdrop{animation:veil .26s both}
- dialog[open] .details{animation:lift .35s .11s backwards}
- .player video,.stage img{animation:veil .32s ease}
-}
+.logo path{animation:mark .64s cubic-bezier(.2,.8,.2,1) both}
+.logo path+path{animation-delay:.11s}
+.intro>*{animation:lift .67s cubic-bezier(.16,.85,.25,1) backwards}
+.intro h1{animation-delay:.08s}.intro .role{animation-delay:.15s}.intro .bio{animation-delay:.22s}.intro .actions{animation-delay:.29s}
+#nombre span{animation:dot .46s .55s both}
+.showcase{animation:lift .8s .13s backwards}
+dialog[open]::backdrop{animation:veil .26s both}
+dialog[open] .details{animation:lift .35s .11s backwards}
+.player video,.stage img{animation:veil .32s ease}
 @media(min-width:791px) and (max-width:980px){
  nav{gap:15px;font-size:14px}.headerActions{gap:12px}.headerActions .outline{padding:9px 13px;font-size:14px}
  .languages button{padding:6px 8px}header{margin-inline:-10px;padding-inline:12px}
@@ -131,8 +129,4 @@ img.waitingImage,img.failedImage{opacity:0!important}
  .headerActions .outline{padding:8px}
  .logo svg{width:37px}.languages button{padding:6px}
  .slides{gap:3px}#caseHero span{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
- .study:hover,.study:hover .frame :is(img,video),.entry:hover img,.card:hover img:only-child{transform:none}
 }

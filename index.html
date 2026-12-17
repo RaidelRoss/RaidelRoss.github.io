@@ -85,7 +85,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1020px){.wrap{width:91%}.hero{gap:3%}h1{font-size:6.7vw}.bio{margin:16px 0 23px}.show{aspect-ratio:1.36}.card p{font-size:14px}.card h3{font-size:21px}.slides .round{width:34px;height:34px}.actions{gap:16px}.cta{gap:10px;padding:13px 15px}}
 @media(max-width:790px){.wrap{width:min(89%,630px)}header{height:72px;gap:12px}.logo svg{width:43px}nav{gap:18px;font-size:14px}.outline{padding:8px 13px;font-size:14px;gap:6px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:31px;padding:38px 0}.intro{padding:0}h1{font-size:clamp(54px,13.8vw,82px);margin-top:13px}.bio{max-width:47ch;line-height:1.5}.actions{gap:22px}.show{aspect-ratio:1.5}.round{width:35px;height:35px}.sectionHead{margin-bottom:20px}.card h3{margin-top:12px;font-size:23px}.card p{font-size:15px}.details{padding:26px 22px}.details p{font-size:15px}footer{font-size:13px}}
 @media(max-width:420px){.switch{width:100%}.switch button{flex:1;padding:8px 5px}.slides{gap:5px}.slides .round{width:31px;height:31px}.bio{font-size:15.5px}h1{font-size:14.5vw}.role{font-size:19px}.plain,.cta{font-size:14px}.actions{gap:16px}.outline svg{width:14px}}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
 html{scrollbar-gutter:stable}#inicio{scroll-margin:95px}.shots{font:12px var(--mono);margin-right:6px}
 .card{min-width:0;align-self:start}
@@ -232,15 +231,14 @@ input::placeholder{color:var(--soft)}
 }
 @media(max-width:420px){.samples{gap:8px}.samples .card h3{font-size:13px}.samples .cover{aspect-ratio:.96}.samples .artmark{left:4px;bottom:4px;padding:2px 4px;font-size:10px}.galleryBar{padding-inline:6px}.slides .round{height:32px;width:32px}}
 @media(max-width:365px){.actions{gap:12px}.cta,.plain{font-size:13px}#caseHero span{font-size:11px}.galleryBar .viewSwitch{justify-content:center;flex-basis:100%}.employers button{font-size:13px}.samples .card h3{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<link rel="stylesheet" href="home.css?v=9.7.2">
-<link rel="stylesheet" href="motion.css?v=9.7.2">
+<link rel="stylesheet" href="home.css?v=9.7.5">
+<link rel="stylesheet" href="motion.css?v=9.7.5">
 <script defer src="language.js"></script>
 <script defer src="proyectos.js"></script>
 <script defer src="videos.js"></script>
-<script defer src="interfaz.js?v=9.7.2"></script>
-<script defer src="motion.js?v=9.7.2"></script>
+<script defer src="interfaz.js?v=9.7.5"></script>
+<script defer src="motion.js?v=9.7.5"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -272,15 +270,6 @@ input::placeholder{color:var(--soft)}
 </div>
 <div class="showcase" role="group" aria-label="Project videos" data-aria-label="Vídeos de proyectos">
 <div class="heroPlayer"><a id="openHero" href="#rolling-adventure"><video id="shot" autoplay muted playsinline src="media/clips/rolling-adventure.mp4" preload="none" poster="media/clips/rolling-adventure.webp" data-preview="rolling-adventure" aria-hidden="true"></video></a></div>
-<script>
-  // Apply motion preferences before deferred scripts or media playback start.
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData){
-    const firstPreview=document.getElementById('shot');
-    firstPreview.autoplay=false;
-    firstPreview.removeAttribute('src');
-    firstPreview.load();
-  }
-</script>
 <div class="fig row">
 <a id="caseHero" href="#rolling-adventure"></a>
 <div class="slides row"><span class="shots"></span><button class="round playback" id="heroPause" aria-label="Pause slideshow" data-aria-label="Pausar portada"></button><button class="round" id="back" aria-label="Previous slide" data-aria-label="Área anterior"><svg><use href="#prev"/></svg></button><button class="round" id="forward" aria-label="Next slide" data-aria-label="Área siguiente"><svg><use href="#next"/></svg></button></div>

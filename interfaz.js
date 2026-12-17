@@ -1,5 +1,5 @@
 'use strict';
-const siteVersion='9.7.2';
+const siteVersion='9.7.5';
 const versionLabel=document.createElement('small');
 versionLabel.className='version';
 versionLabel.textContent='v'+siteVersion;
@@ -30,10 +30,8 @@ function enableSwipe(target, move) {
 
 const findProject = id=>projects.find(p=>p.id===id);
 const dialog=$('#detail');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const saveData=navigator.connection?.saveData===true;
-let slide=0, heroTimer=0, heroOn=!reduce.matches&&!saveData, labOn=heroOn, heroVisible=null;
-let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer;
+let slide=0, heroTimer=0, heroOn=true, labOn=true, heroVisible=null;
+let samplesOn=true, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
 const posterFor=clip=>'media/clips/'+clip+'.webp';
 // Decode related images together. One slow request should not hold the group forever.
@@ -96,7 +94,7 @@ function reportPlayback(video,state){
   if(!diagnostics)return;
   playbackLog.set(video.dataset.preview,state);
   versionLabel.style.whiteSpace='pre-line';
-  versionLabel.textContent=['v'+siteVersion,'Last playback attempts','reduceMotion='+reduce.matches+' saveData='+saveData,
+  versionLabel.textContent=['v'+siteVersion,'Last playback attempts',
     ...Array.from(playbackLog,([id,status])=>id+' '+status)].join('\n');
 }
 let reuseHero=false;
@@ -146,7 +144,7 @@ function playClip(v,on,gesture=false,fallback=false){
   v.muted=true;
   v.playsInline=true;
   if(!gesture&&!fallback&&preview&&v.classList.contains('hasFrames')&&!v.paused)return;
-  v.autoplay=preview&&!reduce.matches&&!saveData&&!gesture&&!fallback&&!v.classList.contains('hasFrames');
+  v.autoplay=preview&&!gesture&&!fallback&&!v.classList.contains('hasFrames');
   if(preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
   // Let the browser start fresh previews. Only intervene if autoplay stalls.
   if(v.autoplay){
@@ -225,10 +223,7 @@ function moveHero(step) {
     box.append(frame);
     frame.id='shot';
     const removeOld=()=>last.remove();
-    if(reduce.matches)removeOld();
-    else {
-      setTimeout(removeOld,720);
-    }
+    setTimeout(removeOld,720);
   }
   if(!$('#shot').paused&&$('#shot').readyState>=3)markPlaying($('#shot'));
   else if(!heroOn)reportPlayback($('#shot'),'disabled');
@@ -236,7 +231,7 @@ function moveHero(step) {
   $('#caseHero').innerHTML='<b>'+p.name+' '+icon('out')+'</b><span>'+t(area)+'</span>';
   $('.shots').textContent=count(slide,home.hero.length);
   $('.showcase').dataset.item=id;
-  if(step && !reduce.matches)$('#caseHero').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:460});
+  if(step)$('#caseHero').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:460});
   syncMotion();
 }
 enableSwipe($('#openHero'),moveHero);
@@ -289,7 +284,6 @@ function markPlaying(video){
 document.addEventListener('playing',event=>markPlaying(event.target),true);
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
-reduce.addEventListener('change',()=>{samplesOn=!reduce.matches;heroOn=labOn=samplesOn&&!saveData;syncMotion()});
 const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
@@ -400,7 +394,7 @@ function syncSamples(restart=false){
   }
   if(running&&!samplesTimer){
     samplesTimer=setTimeout(()=>rotateSamples(1),7000);
-    if(!saveData)loadCurrentCards((currentPage+1)%experiencePages.length);
+    loadCurrentCards((currentPage+1)%experiencePages.length);
   }
 }
 function rotateSamples(step){
@@ -415,7 +409,7 @@ function rotateSamples(step){
   Array.from(samplePages.children).forEach((el,i)=>el.inert=i!==currentPage);
   loadCurrentCards();
   $('#samplesCount').textContent=count(currentPage,total);
-  if(step&&!reduce.matches){
+  if(step){
     const panels=[samplePages.children[currentPage]];
     if(previous!==id)panels.push(descriptions.querySelector(':not([inert]).jobcopy'));
     panels.forEach(el=>el.animate(
@@ -578,7 +572,7 @@ function openVideo(container,clip,title){
       }
     };
     video.src=isFull?'media/full/'+encodeURIComponent(full):shortURL;
-    if(!reduce.matches&&!saveData&&!document.hidden)playClip(video,true);
+    if(!document.hidden)playClip(video,true);
   }
   loadVideo(Boolean(full));
 }
@@ -664,7 +658,6 @@ document.addEventListener('click',e=>{
   originCard=trigger.querySelector('.cover,.frame,img')||trigger;
 },true);
 function animateDetail(back){
-  if(reduce.matches)return;
   const a=originCard?.getBoundingClientRect();
   const b=dialog.getBoundingClientRect();
   let effect='translateY(14px) scale(.96)';
