@@ -65,7 +65,7 @@ function clearBlocked(video){
   video.closest('.heroPlayer,.study')?.querySelector('.previewPlay')?.remove();
   updatePlayback();
 }
-function playClip(v,on){
+function playClip(v,on,gesture=false){
   if(!v)return;
   const preview=!!v.dataset.preview;
   if(!on){
@@ -75,13 +75,17 @@ function playClip(v,on){
     clearBlocked(v);
     return;
   }
-  if(blocked.has(v)||attempts.has(v))return;
+  if(gesture){
+    if(preview&&v.id==='shot')reuseHero=true;
+    clearBlocked(v);
+    attempts.delete(v);
+  }else if(blocked.has(v)||attempts.has(v))return;
   v.defaultMuted=true;
   v.muted=true;
   v.playsInline=true;
   v.autoplay=true;
   if(preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
-  if(!v.paused)return;
+  if(!v.paused&&!(gesture&&v.readyState<3))return;
   const request=v.play();
   attempts.set(v,request);
   request.then(()=>{
@@ -99,10 +103,7 @@ function playClip(v,on){
 function retryBlocked(){
   if(document.hidden||dialog.open)return;
   // Call play directly inside the gesture, without a timer or an await.
-  for(const video of [...blocked]){
-    clearBlocked(video);
-    playClip(video,true);
-  }
+  for(const video of [...blocked])playClip(video,true,true);
 }
 function syncMotion(immediate=false){
   const live=!document.hidden&&!dialog.open;
@@ -177,11 +178,28 @@ $('#labPause').onclick=()=>{
   syncMotion(true);
 };
 function retryOnGesture(event){
-  if(!blocked.size||event.target.closest('button,a,input'))return;
-  retryBlocked();
+  if(!event.isTrusted||document.hidden||dialog.open)return;
+  // Playback controls handle their own gesture. Other links keep their normal action.
+  if(event.target.closest('#heroPause,#labPause,.previewPlay,#back,#forward'))return;
+  const visible=video=>{
+    const r=video.getBoundingClientRect();
+    return r.height>0&&Math.min(innerHeight,r.bottom)-Math.max(0,r.top)>=r.height*.1;
+  };
+  const hero=$('#shot');
+  if(heroOn&&visible(hero)){
+    if(hero.paused||hero.readyState<3)playClip(hero,true,true);
+    return;
+  }
+  if(!labOn)return;
+  for(const video of document.querySelectorAll('#mosaic video')){
+    if(!visible(video)||(!video.paused&&video.readyState>=3))continue;
+    clearTimeout(pendingLab.get(video));
+    pendingLab.delete(video);
+    playClip(video,true,true);
+  }
 }
-document.addEventListener('touchend',retryOnGesture,{passive:true});
-document.addEventListener('click',retryOnGesture);
+document.addEventListener('touchend',retryOnGesture,{capture:true,passive:true});
+document.addEventListener('click',retryOnGesture,true);
 document.addEventListener('playing',event=>clearBlocked(event.target),true);
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
