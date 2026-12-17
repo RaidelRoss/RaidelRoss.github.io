@@ -62,9 +62,10 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 #openHero .previewStill,#openHero video{transition:opacity .32s ease}
 .frame video{position:absolute;inset:0}
 #openHero,.cover,.frame,.entryThumb{background-color:#171e21}
-img.waitingImage,img.failedImage,video[data-preview]:not(.hasFrames){opacity:0!important}
-.previewStill{pointer-events:none}
-#openHero .previewStill.leaving:has(+video.hasFrames){visibility:hidden}
+img.waitingImage,img.failedImage{opacity:0!important}
+.previewStill{pointer-events:none;position:relative;z-index:1}
+.previewStill:has(+video.hasFrames){opacity:0}
+.frame .expand{z-index:1}
 .entry:hover img{transform:scale(1.05)}
 @media(hover:hover) and (pointer:fine){
  #mosaic:has(.study:hover) .study:not(:hover){opacity:.67;filter:saturate(.72)}

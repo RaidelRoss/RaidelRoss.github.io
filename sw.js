@@ -1,6 +1,6 @@
 // Increment this release ID when updating portfolio assets.
 const family='ross-portfolio-'+new URL(self.registration.scope).pathname+'-';
-const cacheName=family+'v9.7.1';
+const cacheName=family+'v9.7.2';
 const base=self.registration.scope;
 const shell=['index.html','home.css','motion.css','language.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.webp'];
 self.addEventListener('install',event=>{

@@ -234,13 +234,13 @@ input::placeholder{color:var(--soft)}
 @media(max-width:365px){.actions{gap:12px}.cta,.plain{font-size:13px}#caseHero span{font-size:11px}.galleryBar .viewSwitch{justify-content:center;flex-basis:100%}.employers button{font-size:13px}.samples .card h3{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<link rel="stylesheet" href="home.css?v=9.7.1">
-<link rel="stylesheet" href="motion.css?v=9.7.1">
+<link rel="stylesheet" href="home.css?v=9.7.2">
+<link rel="stylesheet" href="motion.css?v=9.7.2">
 <script defer src="language.js"></script>
 <script defer src="proyectos.js"></script>
 <script defer src="videos.js"></script>
-<script defer src="interfaz.js?v=9.7.1"></script>
-<script defer src="motion.js?v=9.7.1"></script>
+<script defer src="interfaz.js?v=9.7.2"></script>
+<script defer src="motion.js?v=9.7.2"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -271,7 +271,16 @@ input::placeholder{color:var(--soft)}
 <div class="actions row"><a class="cta" href="#proyectos"><span data-copy="Ver proyectos">View projects</span> <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="plain" href="#experiencia"><span data-copy="Mi trayectoria">My experience</span> <svg><use href="#next"/></svg></a></div>
 </div>
 <div class="showcase" role="group" aria-label="Project videos" data-aria-label="Vídeos de proyectos">
-<div class="heroPlayer"><a id="openHero" href="#rolling-adventure"><video id="shot" muted playsinline preload="none" poster="media/clips/rolling-adventure.webp" data-preview="rolling-adventure" aria-hidden="true"></video></a></div>
+<div class="heroPlayer"><a id="openHero" href="#rolling-adventure"><video id="shot" autoplay muted playsinline src="media/clips/rolling-adventure.mp4" preload="none" poster="media/clips/rolling-adventure.webp" data-preview="rolling-adventure" aria-hidden="true"></video></a></div>
+<script>
+  // Apply motion preferences before deferred scripts or media playback start.
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData){
+    const firstPreview=document.getElementById('shot');
+    firstPreview.autoplay=false;
+    firstPreview.removeAttribute('src');
+    firstPreview.load();
+  }
+</script>
 <div class="fig row">
 <a id="caseHero" href="#rolling-adventure"></a>
 <div class="slides row"><span class="shots"></span><button class="round playback" id="heroPause" aria-label="Pause slideshow" data-aria-label="Pausar portada"></button><button class="round" id="back" aria-label="Previous slide" data-aria-label="Área anterior"><svg><use href="#prev"/></svg></button><button class="round" id="forward" aria-label="Next slide" data-aria-label="Área siguiente"><svg><use href="#next"/></svg></button></div>

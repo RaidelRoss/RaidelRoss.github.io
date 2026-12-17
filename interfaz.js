@@ -1,5 +1,5 @@
 'use strict';
-const siteVersion='9.7.1';
+const siteVersion='9.7.2';
 const versionLabel=document.createElement('small');
 versionLabel.className='version';
 versionLabel.textContent='v'+siteVersion;
@@ -32,7 +32,7 @@ const findProject = id=>projects.find(p=>p.id===id);
 const dialog=$('#detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const saveData=navigator.connection?.saveData===true;
-let slide=0, heroTimer=0, heroOn=!reduce.matches&&!saveData, labOn=heroOn, heroVisible=false;
+let slide=0, heroTimer=0, heroOn=!reduce.matches&&!saveData, labOn=heroOn, heroVisible=null;
 let samplesOn=!reduce.matches, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
 const posterFor=clip=>'media/clips/'+clip+'.webp';
@@ -75,7 +75,6 @@ function setStill(video,priority){
   still.src=posterFor(video.dataset.preview);
   video.classList.remove('hasFrames');
   video.before(still);
-  video.onplaying=()=>video.classList.add('hasFrames');
   return still;
 }
 const clipTag=clip=>'<video muted playsinline loop preload="none" aria-hidden="true" data-preview="'+clip+'"></video>';
@@ -86,6 +85,20 @@ function playbackLabel(button,on,name){
 // Keep playback intent separate from a browser refusing the request.
 const blocked=new Set();
 const attempts=new WeakMap();
+const nativeStarts=new WeakMap();
+function cancelStart(video){
+  clearTimeout(nativeStarts.get(video));
+  nativeStarts.delete(video);
+}
+const diagnostics=new URLSearchParams(location.search).has('autoplay');
+const playbackLog=new Map();
+function reportPlayback(video,state){
+  if(!diagnostics)return;
+  playbackLog.set(video.dataset.preview,state);
+  versionLabel.style.whiteSpace='pre-line';
+  versionLabel.textContent=['v'+siteVersion,'Last playback attempts','reduceMotion='+reduce.matches+' saveData='+saveData,
+    ...Array.from(playbackLog,([id,status])=>id+' '+status)].join('\n');
+}
 let reuseHero=false;
 function updatePlayback(){
   const heroBlocked=blocked.has($('#shot'));
@@ -112,10 +125,11 @@ function clearBlocked(video){
   video.closest('.heroPlayer,.study')?.querySelector('.previewPlay')?.remove();
   updatePlayback();
 }
-function playClip(v,on,gesture=false){
+function playClip(v,on,gesture=false,fallback=false){
   if(!v)return;
   const preview=!!v.dataset.preview;
   if(!on){
+    cancelStart(v);
     attempts.delete(v);
     v.autoplay=false;
     v.pause();
@@ -123,6 +137,7 @@ function playClip(v,on,gesture=false){
     return;
   }
   if(gesture){
+    cancelStart(v);
     if(preview&&v.id==='shot')reuseHero=true;
     clearBlocked(v);
     attempts.delete(v);
@@ -130,8 +145,19 @@ function playClip(v,on,gesture=false){
   v.defaultMuted=true;
   v.muted=true;
   v.playsInline=true;
-  v.autoplay=true;
+  if(!gesture&&!fallback&&preview&&v.classList.contains('hasFrames')&&!v.paused)return;
+  v.autoplay=preview&&!reduce.matches&&!saveData&&!gesture&&!fallback&&!v.classList.contains('hasFrames');
   if(preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
+  // Let the browser start fresh previews. Only intervene if autoplay stalls.
+  if(v.autoplay){
+    if(nativeStarts.has(v))return;
+    reportPlayback(v,'autoplay');
+    nativeStarts.set(v,setTimeout(()=>{
+      cancelStart(v);
+      if(v.isConnected&&v.autoplay&&v.paused&&!v.ended)playClip(v,true,false,true);
+    },2200));
+    return;
+  }
   if(!v.paused&&!(gesture&&v.readyState<3))return;
   const request=v.play();
   attempts.set(v,request);
@@ -143,6 +169,7 @@ function playClip(v,on,gesture=false){
     // The full player already has native controls. Decode errors use its fallback.
     if(!preview||!v.isConnected||!v.paused||v.error||v.ended)return;
     if(error.name==='NotAllowedError'&&v.id==='shot')reuseHero=true;
+    reportPlayback(v,error.name);
     blocked.add(v);
     updatePlayback();
   });
@@ -158,7 +185,7 @@ function syncMotion(immediate=false){
   clearTimeout(heroTimer);
   const clip=$('#openHero video#shot');
   if(advance && clip.ended) return moveHero(1);
-  playClip(clip,advance);
+  if(heroVisible!==null||!live||!heroOn)playClip(clip,advance);
   // Keep the poster carousel usable when the browser blocks playback.
   if(advance)heroTimer=setTimeout(()=>{
     if(!blocked.has(clip)&&(clip.paused||clip.error||clip.readyState<3))moveHero(1);
@@ -182,31 +209,29 @@ function moveHero(step) {
     playClip(last,false);
     last.removeAttribute('src');
     last.dataset.preview=clip;
-    last.previousElementSibling.remove();
-    last.removeAttribute('poster');
+    last.classList.remove('hasFrames');
+    last.poster=posterFor(clip);
     last.load();
   }else if(last.dataset.preview!==clip){
     const frame=document.createElement('video');
     frame.muted=true;frame.playsInline=true;frame.preload='none';
     frame.dataset.preview=clip;
+    frame.poster=posterFor(clip);
     frame.setAttribute('aria-hidden','true');
     last.onended=null;
     playClip(last,false);
     last.removeAttribute('id');
-    const oldStill=last.previousElementSibling;
     last.classList.add('leaving');
-    oldStill.classList.add('leaving');
     box.append(frame);
     frame.id='shot';
-    const removeOld=()=>{last.remove();oldStill.remove()};
+    const removeOld=()=>last.remove();
     if(reduce.matches)removeOld();
     else {
       setTimeout(removeOld,720);
     }
   }
-  if(!$('#shot').previousElementSibling?.classList.contains('previewStill')){
-    revealImages([setStill($('#shot'),'high')]);
-  }
+  if(!$('#shot').paused&&$('#shot').readyState>=3)markPlaying($('#shot'));
+  else if(!heroOn)reportPlayback($('#shot'),'disabled');
   $('#shot').onended=syncMotion;
   $('#caseHero').innerHTML='<b>'+p.name+' '+icon('out')+'</b><span>'+t(area)+'</span>';
   $('.shots').textContent=count(slide,home.hero.length);
@@ -220,6 +245,7 @@ $('#forward').onclick=()=>moveHero(1);
 $('#heroPause').onclick=()=>{
   if(blocked.has($('#shot')))return retryBlocked();
   heroOn=!heroOn;
+  if(heroOn&&heroVisible)playClip($('#shot'),true,true);
   syncMotion(true);
 };
 $('#labPause').onclick=()=>{
@@ -227,6 +253,7 @@ $('#labPause').onclick=()=>{
   if(playing&&seenClips.size&&[...seenClips].every(v=>blocked.has(v)))return retryBlocked();
   labOn=!playing;
   if(labOn&&heroVisible)heroOn=false;
+  if(labOn)for(const video of seenClips)playClip(video,true,true);
   syncMotion(true);
 };
 function retryOnGesture(event){
@@ -252,7 +279,14 @@ function retryOnGesture(event){
 }
 document.addEventListener('touchend',retryOnGesture,{capture:true,passive:true});
 document.addEventListener('click',retryOnGesture,true);
-document.addEventListener('playing',event=>clearBlocked(event.target),true);
+function markPlaying(video){
+  if(!video.dataset.preview)return;
+  cancelStart(video);
+  video.classList.add('hasFrames');
+  reportPlayback(video,'playing');
+  clearBlocked(video);
+}
+document.addEventListener('playing',event=>markPlaying(event.target),true);
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
 reduce.addEventListener('change',()=>{samplesOn=!reduce.matches;heroOn=labOn=samplesOn&&!saveData;syncMotion()});
