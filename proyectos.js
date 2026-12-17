@@ -70,8 +70,8 @@ const sourceStudies = [
     "id": "gelatin",
     "name": "Gelatin",
     "tags": "Unity · Android",
-    "image": "gelatin.webp",
-    "ratio": "9/20",
+    "clip": "gelatin-lab",
+    "ratio": "1/2",
     "desc": "Adapté el método de Soft Matter a Unity y optimicé la simulación para móviles Android de gama media-baja.",
     "link": [
       "Soft Matter · @scottstts",

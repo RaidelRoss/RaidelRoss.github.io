@@ -2,6 +2,7 @@
 // Set a versioned filename in media/full/ when the longer edit is ready.
 // A null entry keeps the short preview in the detail view.
 const fullVideos = {
+  'gelatin-lab': 'gelatin-v1.mp4',
   blender: 'blender-v1.mp4',
   arroyo: 'arroyo-v1.mp4',
   fravity: 'fravity-v2.mp4',

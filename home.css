@@ -30,7 +30,7 @@ nav{gap:clamp(18px,2.4vw,36px)}
 #labPause{font-weight:500;gap:8px;font-size:14px;padding:9px 16px}
 #labPause svg{width:14px}
 /* Match the two portrait heights to the two landscapes plus their caption and gap. */
-#mosaic{display:grid;grid-template-columns:calc(30.04% + 5.2px) minmax(0,1fr) calc(24.03% + 4.2px);gap:18px}
+#mosaic{display:grid;grid-template-columns:calc(29.2555% + 5.071px) minmax(0,1fr) calc(26.0049% + 4.508px);gap:18px}
 .study{display:block;min-width:0;align-self:start}
 .study:first-child,.study:last-child{grid-row:1/3}
 .study:first-child{grid-column:1}
@@ -85,8 +85,8 @@ nav{gap:clamp(18px,2.4vw,36px)}
  #mosaic{grid-template-columns:1fr 1fr;gap:18px 12px}
  .study:first-child,.study:last-child{grid-row:1;grid-column:auto}
  .study:nth-child(2),.study:nth-child(3){grid-column:span 2}
- .study:first-child .frame,.study:last-child .frame{aspect-ratio:9/20}
- .study:is(:first-child,:last-child) .frame :is(img,video){object-fit:cover}
+ .study:first-child .frame{aspect-ratio:1/2}
+ .study:first-child .frame :is(img,video){object-fit:cover}
  .studyText{align-items:flex-start;flex-direction:column;gap:0}
  .studyText h3{font-size:18px}.studyText span{font-size:13px}
  .expand{width:29px;height:29px;top:7px;right:7px}
