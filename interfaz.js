@@ -1,4 +1,15 @@
 'use strict';
+const shell=document.querySelector('#shell');
+if(shell){
+  document.querySelector('#standalone').remove();
+  shell.replaceWith(shell.content);
+}
+if(location.pathname==='/'){
+  try{if(localStorage.getItem(languageKey)==='es'){
+    lang='es';
+    history.replaceState(null,'','/es/'+location.search+location.hash);
+  }}catch{}
+}
 translate();
 const $ = selector => document.querySelector(selector);
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
@@ -28,7 +39,7 @@ const dialog=$('#detail');
 let slide=0, heroTimer=0, heroOn=true, labOn=true, heroVisible=null;
 let samplesOn=true, samplesVisible=false, samplesTimer;
 const seenClips=new Set();
-const posterFor=clip=>'media/clips/'+clip+'.webp';
+const posterFor=clip=>'/media/clips/'+clip+'.webp';
 // Decode related images together. One slow request should not hold the group forever.
 function revealImages(images){
   if(!images.length)return;
@@ -131,7 +142,7 @@ function playClip(v,on,gesture=false,fallback=false){
   v.playsInline=true;
   if(!gesture&&!fallback&&preview&&v.classList.contains('hasFrames')&&!v.paused)return;
   v.autoplay=preview&&!gesture&&!fallback&&!v.classList.contains('hasFrames');
-  if(preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
+  if(preview&&!v.hasAttribute('src'))v.src='/media/clips/'+v.dataset.preview+'.mp4';
   // Let the browser start fresh previews. Only intervene if autoplay stalls.
   if(v.autoplay){
     if(nativeStarts.has(v))return;
@@ -182,7 +193,7 @@ function moveHero(step) {
   const [id,area,video]=home.hero[slide];
   const p=findProject(id)||getStudy(id), clip=video||p.clip||p.clips[0][0];
   const box=$('#openHero');
-  box.href=$('#caseHero').href='#'+id;
+  box.href=$('#caseHero').href=pagePath(id);
   box.setAttribute('aria-label',say('Ver ','View ')+p.name);
   box.dataset.clip=clip;
   const last=$('#shot');
@@ -270,8 +281,8 @@ const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
   const s=getStudy(id);
-  const visual=s.clip?clipTag(s.clip):'<img fetchpriority="low" decoding="async" src="media/lab/'+s.image+'" alt="">';
-  return '<div class="study" style="--aspect:'+s.ratio+'"><a href="#'+s.id+'"><div class="frame">'+visual+
+  const visual=s.clip?clipTag(s.clip):'<img fetchpriority="low" decoding="async" src="/media/lab/'+s.image+'" alt="">';
+  return '<div class="study" style="--aspect:'+s.ratio+'"><a data-detail href="'+pagePath(s.id)+'"><div class="frame">'+visual+
     '<span class="expand">'+icon('out')+'</span>'+(s.clip?'':'<span class="artmark">'+t('Captura')+'</span>')+'</div>'+
     '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a></div>';
 }).join('');
@@ -319,7 +330,7 @@ moveHero(0);
 
 function studyDetail(s){
   const media=s.clip ? '' :
-    '<img src="media/clips/'+s.image+'" alt="'+t('Gelatin en Android')+'">';
+    '<img src="/media/clips/'+s.image+'" alt="'+t('Gelatin en Android')+'">';
   return '<div class="studyDetail">'+media+'</div><div class="details"><div class="kicker">Lab · '+s.tags+
     '</div><h2 id="detailTitle">'+s.name+'</h2><p>'+s.desc+'</p>'+
     (s.link?'<div class="links">'+external(s.link[1],s.link[0])+'</div>':'')+'</div>';
@@ -328,14 +339,14 @@ function projectCover(p){
   return p.id==="rumble-racers"?p.media[0]:p.cover||p.illustration;
 }
 function rowCard(p){
-  return '<a class="entry" href="#'+p.id+'"><span class="entryThumb"><img decoding="async" fetchpriority="low" alt="" src="media/catalog/'+p.id+'.webp"></span>'+
+  return '<a class="entry" data-detail href="'+pagePath(p.id)+'"><span class="entryThumb"><img decoding="async" fetchpriority="low" alt="" src="/media/catalog/'+p.id+'.webp"></span>'+
     '<div><h3>'+p.name+'</h3><p>'+p.skill+'</p></div>'+icon('out')+'</a>';
 }
 function jobCard(p) {
   const tall=portraits.has(p.id);
   const pictures=tall?p.media.slice(0,3):[projectCover(p)];
-  return '<a class="card" href="#'+p.id+'"><span class="cover'+(tall?' tall':'')+'">'+
-    pictures.map(src=>'<img alt="" decoding="async" data-src="'+src.replace('media/','media/jobs/').replace(/\.[^.]+$/,'.webp')+'">').join('')+
+  return '<a class="card" data-detail href="'+pagePath(p.id)+'"><span class="cover'+(tall?' tall':'')+'">'+
+    pictures.map(src=>'<img alt="" decoding="async" data-src="/'+src.replace('media/','media/jobs/').replace(/\.[^.]+$/,'.webp')+'">').join('')+
     (pictures[0]===p.illustration?'<span class="artmark">'+t('Ilustración')+'</span>':'')+
     '</span><h3>'+p.name+icon('out')+'</h3></a>';
 }
@@ -408,7 +419,7 @@ jobTabs.onclick=e=>{if(e.target.dataset.job)showJob(e.target.dataset.job)};
 descriptions.onclick=e=>{
   if(!e.target.closest('.jobAll'))return;
   const {id,n,items}=experiencePages[currentPage];
-  if(n===1){location.hash=items[0];return}
+  if(n===1){openDetail(items[0]);return}
   filter='Todos';scope=id;$('#query').value='';drawGrid();
   location.hash='proyectos';
 };
@@ -472,7 +483,7 @@ $('#scope').onclick=()=>{scope=null;drawGrid()};
 $('#query').oninput=drawGrid;
 drawGrid();
 
-const bio = {name:'Raidel Ross Rodríguez',type:'Perfil · Madrid, España',copy:['Soy ingeniero en Ciencias Informáticas por la Universidad de las Ciencias Informáticas de La Habana. Desarrollo aplicaciones web, servicios backend y herramientas interactivas con TypeScript, C# y Unity.','En Vertex lideré el desarrollo de Coliseum. En paralelo cofundé Jumit Games, donde creamos Rolling Adventure. Desde 2022 formo parte de Kimia.'],link:['Contactar por LinkedIn','https://www.linkedin.com/in/raidel-ross-rodriguez-4436b1132/']};
+
 let active = null;
 let photoIndex = 0;
 let previousHash = '';
@@ -482,7 +493,7 @@ function showPhoto(step) {
   const n = concept ? 1 : active.media.length;
   photoIndex = (photoIndex+step+n)%n;
   const image = $('.stage img');
-  image.src = concept ? active.illustration : active.media[photoIndex];
+  image.src = '/'+(concept ? active.illustration : active.media[photoIndex]);
   image.alt = concept ? say('Ilustración conceptual de ','Concept illustration of ')+active.name : active.name+say(', imagen ',', image ')+(photoIndex+1)+say(' de ',' of ')+n;
   $('.galleryBar .counter').textContent = count(photoIndex,n);
   $('#prevPic').hidden = $('#nextPic').hidden = $('.counter').hidden = concept;
@@ -525,7 +536,7 @@ function openVideo(container,clip,title){
   if(!dialog.open || !clip)return;
   releaseVideo(container);
   const full=fullVideos[clip];
-  const shortURL='media/clips/'+clip+'.mp4';
+  const shortURL='/media/clips/'+clip+'.mp4';
   const video=document.createElement('video');
   video.controls=true;
   video.addEventListener('loadedmetadata',()=>{
@@ -553,7 +564,7 @@ function openVideo(container,clip,title){
         message.textContent=say('El vídeo no está disponible.','Video unavailable.');
       }
     };
-    video.src=isFull?'media/full/'+encodeURIComponent(full):shortURL;
+    video.src=isFull?'/media/full/'+encodeURIComponent(full):shortURL;
     if(!document.hidden)playClip(video,true);
   }
   loadVideo(Boolean(full));
@@ -579,7 +590,11 @@ function route() {
     history.replaceState(history.state,'','#proyectos');
     $('#proyectos').scrollIntoView();
   }
-  const hash = location.hash.slice(1);
+  const legacy=location.hash.slice(1);
+  const known=legacy==='perfil'||findProject(legacy)||getStudy(legacy);
+  const hash=known?legacy:pathId(location.pathname);
+  if(known)history.replaceState(null,'',pagePath(hash));
+  syncHead(hash);
   active = projects.find(p=>p.id===hash);
   const study=getStudy(hash);
   releaseVideo(dialog);
@@ -593,7 +608,11 @@ function route() {
   if (active) {
     concept = Boolean(active.art);
     photoIndex = 0;
-    if(active.job) $('.joblink').onclick=()=>{
+    if(active.job) $('.joblink').onclick=event=>{
+      event.preventDefault();
+      history.replaceState(null,'',pagePath()+'#experiencia');
+      syncHead('');
+      previousHash='#experiencia';
       showJob(active.job);
       dialog.close();
       requestAnimationFrame(()=>$('#experiencia').scrollIntoView());
@@ -615,12 +634,15 @@ function route() {
     };
   }
 
+  const heading=$('#detailTitle');
+  heading.setAttribute('role','heading');
+  heading.setAttribute('aria-level','1');
   const opening=!dialog.open;
   if(opening)dialog.showModal();
   syncMotion();
   if(active?.clips){
     $('.clipSwitch').onclick=e=>{if(e.target.dataset.clip!==undefined)switchMedia(e.target.dataset.clip)};
-    const preferred=$('#openHero').hash==='#'+active.id?$('#openHero').dataset.clip:'';
+    const preferred=pathId($('#openHero').pathname)===active.id?$('#openHero').dataset.clip:'';
     switchMedia(preferred||active.clips[0][0]);
   }
   if(study?.clip)openVideo($('.studyDetail'),study.clip,study.name);
@@ -635,7 +657,7 @@ dialog.addEventListener('close',()=>{
 let leavingDetail=false;
 document.addEventListener('click',e=>{
   if(dialog.open)return;
-  const trigger=e.target.closest('a[href^="#"], #profileButton, .jobAll');
+  const trigger=e.target.closest('a[data-detail], #profileButton, .jobAll');
   if(!trigger)return;
   originCard=trigger.querySelector('.cover,.frame,img')||trigger;
 },true);
@@ -660,12 +682,24 @@ async function dismiss(){
   if(location.href===url){
     dialog.close();
     active=null;
-    history.replaceState(null,'',url.split('#')[0]+previousHash);
+    history.replaceState(null,'',pagePath()+previousHash);
+    syncHead('');
   }
   leavingDetail=false;
 }
 
-$('#profileButton').onclick = ()=>location.hash='perfil';
+function openDetail(id){
+  previousHash=location.hash;
+  history.pushState(null,'',pagePath(id));
+  route();
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-detail],a[data-lang]');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(link.dataset.lang)setLanguage(link.dataset.lang);
+  else openDetail(pathId(link.pathname));
+});
 $('.close').onclick = dismiss;
 dialog.oncancel = e=>{ e.preventDefault(); dismiss(); };
 dialog.onclick = e=>{
@@ -680,11 +714,18 @@ dialog.onkeydown = e=>{
     showPhoto(e.key==='ArrowLeft'?-1:1);
   }
 };
-window.addEventListener('hashchange',route);
+window.addEventListener('popstate',()=>{
+  const locale=location.pathname.startsWith('/es/')?'es':'en';
+  if(locale!==lang)setLanguage(locale,false);
+  route();
+});
 route();
-function setLanguage(next){
+function setLanguage(next,navigate=true){
   if(next===lang)return;
+  const id=pathId(location.pathname);
   lang=next;
+  if(navigate)history.replaceState(null,'',pagePath(id)+location.search+location.hash);
+  syncLocaleLinks(id);
   try { localStorage.setItem(languageKey,lang); } catch {}
   translate();
   buildExperience();
@@ -697,7 +738,12 @@ function setLanguage(next){
     if(mark)mark.textContent=t('Captura');
   });
   moveHero(0);
-  if(dialog.open)route();
+  if(dialog.open&&navigate)route();
 }
-document.querySelectorAll('[data-lang]').forEach(btn=>btn.onclick=()=>setLanguage(btn.dataset.lang));
+function syncLocaleLinks(id){
+  syncHead(id);
+  $('#profileButton').href=pagePath('perfil');
+  for(const a of document.querySelectorAll('#mosaic a[data-detail]'))a.href=pagePath(pathId(a.pathname));
+}
+syncLocaleLinks(pathId(location.pathname));
 window.addEventListener('storage',e=>{if(e.key===languageKey)setLanguage(e.newValue==='es'?'es':'en')});

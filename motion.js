@@ -70,6 +70,6 @@ for(const button of document.querySelectorAll('.cta,.slides .round,.headerAction
 }
 if ('serviceWorker' in navigator && ['https:','http:'].includes(location.protocol)){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+    navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{});
   });
 }

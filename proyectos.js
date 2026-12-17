@@ -434,9 +434,9 @@ const sourceProjects = [
   {
     "id": "motor-blaze",
     "name": "Motor Blaze",
-    "studio": "Independiente",
+    "studio": "Proyecto propio",
     "skill": "Multijugador · Aventura",
-    "tech": "Juego independiente",
+    "tech": "Juego propio",
     "cover": "media/motor-blaze/partida.webp",
     "media": [
       "media/motor-blaze/partida.webp",
@@ -446,7 +446,7 @@ const sourceProjects = [
     ],
     "source": null,
     "desc": "Carreras en circuitos luminosos, con una modalidad para competir y otra para recorrer los niveles en solitario.",
-    "role": "Desarrollé el multijugador y una aventura individual de 18 niveles. Es uno de mis trabajos independientes anteriores.",
+    "role": "Desarrollé el multijugador y una aventura individual de 18 niveles. Fue uno de mis primeros juegos propios.",
     "videos": [],
     "job": "indie",
     "tags": [
@@ -817,7 +817,7 @@ const sourceProjects = [
   {
     "id": "soldier",
     "name": "Soldier",
-    "studio": "Independiente",
+    "studio": "Proyecto propio",
     "skill": "Vista cenital · Controles táctiles",
     "tech": "Prototipo jugable",
     "cover": "media/soldier/16.webp",
@@ -833,9 +833,9 @@ const sourceProjects = [
   {
     "id": "just-move-it",
     "name": "Just Move It",
-    "studio": "Independiente",
+    "studio": "Proyecto propio",
     "skill": "Puzles · Diseño de niveles",
-    "tech": "Juego independiente",
+    "tech": "Juego propio",
     "cover": "media/just-move-it/tablero.webp",
     "media": [
       "media/just-move-it/tablero.webp",
@@ -900,7 +900,7 @@ const sourceJobs = {
     "title": "Proyectos propios",
     "own": true,
     "role": "Diseño y programación",
-    "date": "Desarrollo independiente",
+    "date": "Proyectos personales",
     "copy": "Cofundé Jumit Games, el estudio donde creamos Rolling Adventure. También desarrollé las carreras multijugador de Motor Blaze y diseñé niveles para Just Move It.",
     "ids": [
       "rolling-adventure",
@@ -909,3 +909,5 @@ const sourceJobs = {
     ]
   }
 };
+
+const bio = {name:'Raidel Ross Rodríguez',type:'Perfil · Madrid, España',copy:['Soy ingeniero en Ciencias Informáticas por la Universidad de las Ciencias Informáticas de La Habana. Desarrollo aplicaciones web, servicios backend y herramientas interactivas con TypeScript, C# y Unity.','En Vertex lideré el desarrollo de Coliseum. En paralelo cofundé Jumit Games, donde creamos Rolling Adventure. Desde 2022 formo parte de Kimia.'],link:['Contactar por LinkedIn','https://www.linkedin.com/in/raidel-ross-rodriguez-4436b1132/']};

@@ -1,8 +1,8 @@
 // Increment this release ID when updating portfolio assets.
 const family='ross-portfolio-'+new URL(self.registration.scope).pathname+'-';
-const cacheName=family+'v9.8.2';
+const cacheName=family+'v10.0.0';
 const base=self.registration.scope;
-const shell=['index.html','favicon-16.png','favicon-32.png','favicon-64.png','apple-touch-icon.png','home.css','motion.css','language.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.webp'];
+const shell=['index.html','favicon-16.png','favicon-32.png','favicon-64.png','apple-touch-icon.png','home.css','motion.css','language.js','seo.js','proyectos.js','videos.js','interfaz.js','motion.js','media/space-grotesk.woff2','media/clips/rolling-adventure.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const store=await caches.open(cacheName);

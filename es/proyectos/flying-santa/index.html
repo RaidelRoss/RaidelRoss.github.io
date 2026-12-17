@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<title>Flying Santa · Juego web · Clasificación | Raidel Ross</title>
+<link rel="canonical" href="https://raidelross.github.io/es/proyectos/flying-santa/">
+<link rel="alternate" hreflang="en" href="https://raidelross.github.io/projects/flying-santa/">
+<link rel="alternate" hreflang="es" href="https://raidelross.github.io/es/proyectos/flying-santa/">
+<link rel="alternate" hreflang="x-default" href="https://raidelross.github.io/projects/flying-santa/">
+<meta data-page="description" name="description" content="Flying Santa · Trabajé en el juego web, el servidor que registra las puntuaciones y la clasificación. Esta mecánica sirvió de base para Ultimate Distance Challenge!">
+<meta data-page="og:title" property="og:title" content="Flying Santa · Juego web · Clasificación | Raidel Ross">
+<meta data-page="og:description" property="og:description" content="Flying Santa · Trabajé en el juego web, el servidor que registra las puntuaciones y la clasificación. Esta mecánica sirvió de base para Ultimate Distance Challenge!">
+<meta data-page="og:url" property="og:url" content="https://raidelross.github.io/es/proyectos/flying-santa/">
+<meta data-page="og:type" property="og:type" content="website">
+<meta data-page="og:locale" property="og:locale" content="es_ES">
+<meta data-page="og:image" property="og:image" content="https://raidelross.github.io/media/flying-santa/portada.webp">
+<meta data-page="og:image:alt" property="og:image:alt" content="Flying Santa">
+<meta data-page="og:site_name" property="og:site_name" content="Raidel Ross">
+<meta data-page="twitter:card" name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="structured">{"@context":"https://schema.org","@type":"WebPage","name":"Flying Santa · Juego web · Clasificación | Raidel Ross","description":"Flying Santa · Trabajé en el juego web, el servidor que registra las puntuaciones y la clasificación. Esta mecánica sirvió de base para Ultimate Distance Challenge!","url":"https://raidelross.github.io/es/proyectos/flying-santa/","inLanguage":"es","author":{"@type":"Person","@id":"https://raidelross.github.io/#raidel-ross","name":"Raidel Ross Rodríguez","alternateName":"Raidel Ross","jobTitle":"Ingeniero de software sénior","url":"https://raidelross.github.io/es/perfil/","sameAs":["https://www.linkedin.com/in/raidel-ross-rodriguez-4436b1132/"],"homeLocation":{"@type":"City","name":"Madrid"},"knowsAbout":["TypeScript","C#","Node.js","Unity","3D","Videojuegos multijugador"]},"mainEntity":{"@type":"CreativeWork","name":"Flying Santa","description":"Un juego navideño de distancia en el que los jugadores compiten por su mejor marca.","image":"https://raidelross.github.io/media/flying-santa/portada.webp","url":"https://raidelross.github.io/es/proyectos/flying-santa/","contributor":{"@id":"https://raidelross.github.io/#raidel-ross"},"keywords":"Web · Servicios de juego"}}</script>
+<meta name="theme-color" content="#101315">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" href="/media/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/clips/rolling-adventure.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:Space;src:url('/media/space-grotesk.woff2');font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--bg:#101315;--txt:#f2f5f4;--soft:#aab2b8;--line:#2c3236;--accent:#99ead0;--mono:'SFMono-Regular',Consolas,monospace;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Space,Arial,sans-serif}
+button,a{font:inherit;color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .18s,background .18s,border-color .18s}
+button{line-height:1.35} button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(88%,1280px);margin:auto}
+header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:30px}
+.logo{display:flex;align-items:center;gap:15px}
+.logo svg{width:51px;height:auto;fill:currentColor;stroke:none}
+nav,.row{display:flex;align-items:center}
+nav{gap:36px;font-size:15px;color:#c5cbcd;font-weight:500}
+.outline,.cta,.plain{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px}
+.outline{border:1px solid #44494d;padding:10px 18px;border-radius:30px}
+.outline:hover{border-color:var(--accent)}
+.outline svg,.plain svg{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:42fr 58fr;align-items:center;gap:4%;padding:clamp(48px,4.7vw,74px) 0}
+.intro{padding:10px 0}
+.local{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.local svg{color:var(--accent);width:16px;height:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(62px,6.4vw,97px);line-height:1.04;font-weight:600;letter-spacing:-.057em;word-spacing:.04em;margin:19px 0 10px}
+h1 span{color:var(--accent)}
+.role{font-weight:500;color:#e3e7e5;font-size:clamp(20px,1.77vw,26px);letter-spacing:-.045em;line-height:1.3}
+.bio{font:400 clamp(16px,1.22vw,18px)/1.62 Arial,sans-serif;color:var(--soft);max-width:39ch;margin:21px 0 29px;text-wrap:pretty}
+.actions{gap:26px}
+.cta{border-radius:8px;color:#112620;background:var(--accent);padding:14px 21px;gap:18px}
+.cta:hover{background:#bcf9e5;color:#10241e}
+.cta svg{width:18px;height:18px;stroke-width:2}
+.plain{gap:7px;color:#dce1e1}
+.round{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;cursor:pointer;border:1px solid #ffffff55;background:#10161855;backdrop-filter:blur(10px);color:white;border-radius:50%}
+.round:hover{background:#fff;color:var(--bg)}
+.round svg{width:18px;height:18px}
+.round svg.solid{fill:currentColor;stroke:none;width:17px}
+.kicker{font:12px/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.slides{gap:8px}
+.sectionHead{justify-content:space-between;margin-bottom:26px;gap:15px;flex-wrap:wrap}
+h2{font-size:clamp(28px,2.38vw,36px);font-weight:500;letter-spacing:-.055em;line-height:1.15}
+.switch{background:#181c1f;border:1px solid var(--line);padding:4px;border-radius:10px;display:flex;gap:3px}
+.switch button{font-size:14px;color:#b1bbbf;padding:8px 16px;border-radius:6px;font-weight:500}
+.switch button[aria-pressed=true]{color:var(--txt);background:#333a3e;box-shadow:0 1px 5px #0001}
+.switch button:hover{color:var(--accent)}
+.card{display:block;width:100%;text-align:left}
+.cover{display:flex;align-items:center;justify-content:center;aspect-ratio:1.65;overflow:hidden;background:#1d2527;border-radius:12px;position:relative}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.cover.tall img{width:33.3334%;object-position:center 52%}
+.card:hover .cover:not(.tall) img{transform:scale(1.035)}
+.card h3{display:flex;align-items:center;justify-content:space-between;font-size:23px;letter-spacing:-.04em;font-weight:500;margin:15px 0 4px;line-height:1.3}
+.card h3 svg{color:var(--soft);transition:transform .2s}
+.card:hover svg{color:var(--accent);transform:translate(2px,-2px)}
+.card p{font-size:15px;color:var(--soft);letter-spacing:-.01em}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);justify-content:space-between;color:var(--soft);font-size:14px;gap:10px}
+footer a{gap:8px}
+dialog{background:#181d20;border:1px solid #ffffff20;color:var(--txt);border-radius:18px;padding:0;max-height:90svh;width:min(760px,92vw);max-width:none;overscroll-behavior:contain}
+dialog::backdrop{background:#040709cb;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+.closeBar{position:sticky;top:0;height:0;z-index:4}
+.close{position:absolute;top:15px;right:15px;background:#0c1114c0}
+.stage button,.art{touch-action:pan-y pinch-zoom}
+.stage{display:grid;place-items:center;position:relative;background:#0d1012}
+.stage img{display:block;max-height:46svh;width:100%;aspect-ratio:16/9;object-fit:contain}
+.details{padding:32px 38px 38px}
+.kicker{color:var(--accent);padding-right:35px}
+.details h2{margin:9px 0 20px;font-size:clamp(30px,3vw,42px)}
+.details p{color:#c6ccce;font:16px/1.6 Arial,sans-serif;margin:12px 0}
+.details a{margin-top:12px;color:var(--accent)}
+.galleryBar{justify-content:center;gap:16px;font:13px var(--mono);padding-top:10px}
+.galleryBar .round{width:32px;height:32px;border-color:#485054}
+@media(min-width:1500px){.hero{padding-block:76px}}
+@media(max-width:1020px){.wrap{width:91%}.hero{gap:3%}h1{font-size:6.7vw}.bio{margin:16px 0 23px}.show{aspect-ratio:1.36}.card p{font-size:14px}.card h3{font-size:21px}.slides .round{width:34px;height:34px}.actions{gap:16px}.cta{gap:10px;padding:13px 15px}}
+@media(max-width:790px){.wrap{width:min(89%,630px)}header{height:72px;gap:12px}.logo svg{width:43px}nav{gap:18px;font-size:14px}.outline{padding:8px 13px;font-size:14px;gap:6px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:31px;padding:38px 0}.intro{padding:0}h1{font-size:clamp(54px,13.8vw,82px);margin-top:13px}.bio{max-width:47ch;line-height:1.5}.actions{gap:22px}.show{aspect-ratio:1.5}.round{width:35px;height:35px}.sectionHead{margin-bottom:20px}.card h3{margin-top:12px;font-size:23px}.card p{font-size:15px}.details{padding:26px 22px}.details p{font-size:15px}footer{font-size:13px}}
+@media(max-width:420px){.switch{width:100%}.switch button{flex:1;padding:8px 5px}.slides{gap:5px}.slides .round{width:31px;height:31px}.bio{font-size:15.5px}h1{font-size:14.5vw}.role{font-size:19px}.plain,.cta{font-size:14px}.actions{gap:16px}.outline svg{width:14px}}
+
+html{scrollbar-gutter:stable}#inicio{scroll-margin:95px}.shots{font:12px var(--mono);margin-right:6px}
+.card{min-width:0;align-self:start}
+.cover{aspect-ratio:1.8}
+.cover img{object-position:center}
+.cover img[src*="coliseum/portada"]{object-position:50% 59%}
+.cover img[src*="tarkin-rewards/portada"]{object-fit:contain;background:url('/media/tarkin-rewards/fondo.webp') center / cover;padding:9%}
+.cover.tall{background:linear-gradient(140deg,#2c373e,#1b2128)}
+.cover.tall img{height:110%;width:35%;object-fit:cover;box-shadow:0 0 0 1px #ffffff22,0 5px 16px #0005}
+.cover.tall img:first-child{transform:translateY(7%) rotate(-7deg);border-radius:8px}
+.cover.tall img:last-child{transform:translateY(7%) rotate(7deg);border-radius:8px}
+.cover.tall img:nth-child(2){border-radius:8px;z-index:1}
+.card h3{line-height:1.15;gap:6px;min-height:28px}
+.card p{line-height:1.45}
+.focusPic{position:absolute;inset:0}
+[hidden]{display:none!important}
+.details{padding-top:25px}
+.details p{line-height:1.58;margin:10px 0}
+.details .technologies{color:var(--accent);font:500 15px Space,sans-serif}
+.details h2{margin-bottom:6px}
+.details .links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:12px}
+.details .links a{margin-top:5px}
+.details .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.links svg{width:15px;height:15px}
+.stage{background:#0b0e11;min-height:150px;overflow:hidden}
+.stage img{aspect-ratio:auto;height:min(41svh,400px);object-fit:contain;display:block}
+.stage.legacy img{max-width:560px;height:min(34svh,288px)}
+.stage.phone img{height:min(54svh,548px)}
+.stage [data-zoom]{cursor:zoom-in;display:block;width:100%}
+.stage.legacy [data-zoom]{display:grid;place-items:center}
+dialog.zoom{width:min(97vw,1680px);max-height:97svh}
+dialog.zoom .stage img{max-width:none;height:calc(96svh - 70px)}
+dialog.zoom .details{display:none}
+dialog.zoom [data-zoom]{cursor:zoom-out}
+dialog.zoom .galleryBar{padding:10px}
+.galleryBar{gap:20px}
+.galleryBar span{min-width:54px;text-align:center}
+.footnote{font-size:13px;color:var(--soft);margin-top:15px}
+.films{margin-top:20px;display:grid;gap:1px;border-top:1px solid #ffffff20}
+.films a{margin:0;display:flex;align-items:center;gap:10px;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+.films a>svg:first-child{width:14px;height:14px;fill:var(--accent);stroke:none}
+.films a>svg:last-child{width:16px;height:16px}
+.films span{margin-left:auto;font:12px var(--mono);color:var(--soft)}
+dialog{scrollbar-width:thin}
+#detailTitle{letter-spacing:-.05em}
+@media(min-width:791px) and (max-width:1080px){.hero{grid-template-columns:43fr 57fr}.show{aspect-ratio:1.44}h1{font-size:6.25vw}.bio{font-size:15.5px}.card h3{font-size:20px}.card p{font-size:14px}}
+@media(max-width:790px){.show{aspect-ratio:1.7}.hero{padding-block:34px}.switch{width:100%;justify-content:space-between}.switch button{flex:1;padding:9px 5px;white-space:nowrap;font-size:13px}.switch button:nth-child(2){flex:1.45}.frameFoot{bottom:7%}.disk{width:33px;height:33px}.film{gap:7px;font-size:14px}.shots{font-size:11px;margin-right:3px}.cover{aspect-ratio:1.81}.sectionHead{gap:20px}.stage.legacy img{height:auto;max-height:40svh}.stage img{height:auto;max-height:45svh}.stage.phone img{max-height:50svh}.details{padding:22px}.films a{font-size:14px}.galleryBar{gap:12px}.close{right:10px;top:10px}.films span{white-space:nowrap}}
+@media(max-width:360px){.switch button{font-size:12px;padding:8px 3px}.actions{gap:14px}.frameFoot .shots{display:none}.outline{padding-inline:10px}.bio{font-size:15px}.actions .cta{gap:9px}.cover{aspect-ratio:1.7}}
+
+
+:root{--accent:#8de9cc;--bg:#0e1113;--soft:#aab4bb;--line:#2b3034}
+body{background:var(--bg)}
+.hero{padding:clamp(34px,3vw,54px) 0 clamp(44px,4vw,70px);gap:3%;grid-template-columns:43fr 57fr}
+h1{font-size:clamp(48px,6.52vw,98px);margin:17px 0 9px}
+.bio{max-width:41ch;font-size:clamp(16px,1.3vw,19px);margin:19px 0 28px}
+.plain svg{transform:rotate(45deg);color:var(--accent)}
+.showcase{min-width:0}
+#openHero{display:block;position:relative;touch-action:pan-y pinch-zoom;aspect-ratio:16/9;overflow:hidden;border-radius:14px}
+#shot{display:block;width:100%;height:100%;object-fit:cover}
+#shot[src*="sistema"]{mask-image:linear-gradient(transparent,#000 13% 84%,transparent),linear-gradient(90deg,transparent,#000 4% 98%,transparent);mask-composite:intersect}
+.fade,#job>*{animation:appear .38s ease-out}
+@keyframes appear{from{opacity:.22;transform:translateY(4px)}to{opacity:1;transform:none}}
+.fig{justify-content:space-between;margin:9px 0 0 2%;gap:6px}
+#caseHero{display:flex;flex-direction:column;align-items:flex-start;gap:2px;letter-spacing:-.02em}
+#caseHero b{font-size:18px;font-weight:550;display:flex;align-items:center;gap:8px}
+#caseHero svg{width:15px;height:15px;color:var(--accent)}
+#caseHero span{font-size:13px;font-weight:400;color:var(--soft);letter-spacing:0}
+.shots{color:var(--soft)}
+.slides .round{border-color:#42484c;background:transparent}
+.slides .round:hover{background:var(--txt)}
+#experiencia,#proyectos{border-top:1px solid var(--line);padding:38px 0 55px}
+.sectionHead{margin-bottom:28px}
+h2{font-size:clamp(30px,2.7vw,40px)}
+.employers,.filters,.viewSwitch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.employers button,.filters button,.viewSwitch button,#scope button{padding:8px 14px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1.4;border-radius:40px;color:#bcc5c9}
+.employers button:hover,.filters button:hover,.viewSwitch button:hover{background:#ffffff0b;color:var(--txt)}
+button[aria-pressed=true]:is(.employers *,.filters *,.viewSwitch *){background:#8de9cc13;color:var(--accent);border-color:#8de9cc45}
+#job{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:5%;min-height:226px}
+.date{display:flex;align-items:center;gap:9px;font:12px var(--mono);letter-spacing:.025em;color:var(--accent)}
+.date::before{content:'';width:16px;height:2px;background:var(--accent)}
+.jobcopy h3{font-size:clamp(22px,1.9vw,29px);font-weight:550;margin:12px 0 1px;line-height:1.24;letter-spacing:-.04em}
+.position{color:#d7dcde;font-size:15px}
+.jobcopy p{font:15px/1.53 Arial,sans-serif;color:var(--soft);margin:13px 0 15px;text-wrap:pretty}
+.jobAll,.joblink{color:var(--accent);display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:550}
+.jobAll:hover,.joblink:hover{color:white}
+.jobAll svg,.joblink svg{width:16px}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.samples .cover{aspect-ratio:1.36;border-radius:11px}
+.samples .cover img[src*="stumble-cars"]{object-position:25% center}
+.samples .card h3{font-size:clamp(15px,1.33vw,20px);margin:8px 0 0}
+.samples .card h3 svg{width:16px}
+.samples .cover img[src*="tarkin-rewards/portada"]{padding:4%}
+.samples.size1,.samples.size2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.samples.size1 .cover,.samples.size2 .cover{aspect-ratio:1.8}
+.samples.size1{grid-template-columns:1fr}
+.samples.size1 .cover{aspect-ratio:3.25}
+#total{font:13px var(--mono);color:var(--soft);letter-spacing:0;vertical-align:middle}
+.filters{gap:7px;margin:0 0 29px}
+.filters button,.search{border:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:11px;padding:10px 16px;border-radius:25px;color:var(--soft);font-size:14px}
+.search:focus-within{border-color:var(--accent)}
+.search svg{width:17px;height:17px}
+input{min-width:0;width:190px;border:none;background:none;outline:none!important;font:inherit;color:var(--txt)}
+input::placeholder{color:var(--soft)}
+#scope button{margin:0 0 20px;background:#263137;color:white}
+.empty{grid-column:1/-1;color:var(--soft);padding:20px 0}
+.empty button{color:var(--accent);margin-left:10px}
+.artmark{position:absolute;bottom:9px;left:10px;border-radius:5px;background:#080b0ecf;color:#eee;font-size:11px;padding:3px 8px;pointer-events:none}
+.stage.concept img{height:min(41svh,400px);max-width:100%}
+.galleryBar{flex-wrap:wrap;gap:12px;padding:12px 12px 0}
+.viewSwitch{gap:3px}
+.viewSwitch button{font:500 14px Space,sans-serif;padding:6px 12px}
+.viewSwitch small{font-size:12px;color:var(--soft)}
+.flow{display:flex;align-items:center;list-style:none;padding:0;gap:12px;margin:20px 0;color:#e3e9e9;font-size:15px}
+.flow li{display:flex;align-items:center;gap:12px}
+.flow li+li:before{content:'→';color:var(--accent)}
+@media(max-width:1050px){
+  .hero{grid-template-columns:44fr 56fr}h1{font-size:6.4vw}.bio{font-size:15.5px}
+  .samples{gap:10px}.samples .cover{aspect-ratio:1.07}.samples .card h3 svg{display:none}
+  .jobcopy p{font-size:14px}#job{grid-template-columns:34% 1fr;gap:3%}
+  .employers button{padding:7px 10px}.employers{gap:2px}
+  .shots{margin-right:2px}.viewSwitch button,.filters button{font-size:13px}
+}
+@media(max-width:790px){
+  nav a[href="#experiencia"],nav a[href="#proyectos"]{display:none}
+  .hero{padding-block:36px 32px;gap:26px}h1{font-size:clamp(48px,14vw,82px)}
+  .bio{max-width:46ch;margin:15px 0 20px}
+  #caseHero b{font-size:16px}#caseHero span{font-size:12px}
+  .fig{margin:9px 0 0}.shots{display:none}
+  .sectionHead{gap:16px;margin-bottom:20px}
+  #experiencia,#proyectos{padding:29px 0 36px}
+  #job{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+  .employers{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:5px}
+  .employers button{border-color:var(--line);font-size:14px}
+  .jobcopy p{font-size:15px;margin:10px 0}.jobcopy h3{font-size:24px}
+  .samples .cover{aspect-ratio:1.12}.samples .card h3{display:block;font-size:14px;min-height:auto}
+  .samples.size1 .cover{aspect-ratio:1.8}.samples.size2 .cover{aspect-ratio:1.48}
+  .search{width:100%}input{flex:1}
+  .filters{gap:5px;margin-bottom:22px}.filters button{padding:6px 10px}
+  .flow{align-items:flex-start;flex-direction:column;gap:5px;margin:15px 0}.flow li:before{content:'→';color:var(--accent)}
+  .stage.concept img{height:auto}.galleryBar{gap:7px}.viewSwitch button{padding:5px 8px}
+  .galleryBar .counter{min-width:48px;font-size:12px}
+  .actions{gap:18px}
+}
+@media(max-width:420px){.samples{gap:8px}.samples .card h3{font-size:13px}.samples .cover{aspect-ratio:.96}.samples .artmark{left:4px;bottom:4px;padding:2px 4px;font-size:10px}.galleryBar{padding-inline:6px}.slides .round{height:32px;width:32px}}
+@media(max-width:365px){.actions{gap:12px}.cta,.plain{font-size:13px}#caseHero span{font-size:11px}.galleryBar .viewSwitch{justify-content:center;flex-basis:100%}.employers button{font-size:13px}.samples .card h3{font-size:12px}}
+</style>
+<link rel="stylesheet" href="/home.css?v=10.0.0">
+<link rel="stylesheet" href="/motion.css?v=10.0.0">
+<script defer src="/language.js?v=10.0.0"></script>
+<script defer src="/proyectos.js?v=10.0.0"></script>
+<script defer src="/videos.js?v=10.0.0"></script>
+<script defer src="/seo.js?v=10.0.0"></script>
+<script defer src="/interfaz.js?v=10.0.0"></script>
+<script defer src="/motion.js?v=10.0.0"></script>
+<style>
+#standalone{max-width:780px;width:90%;margin:5vh auto;line-height:1.55}
+#standalone h1{font-size:clamp(36px,6vw,64px);line-height:1.1}
+#standalone p{margin:1rem 0}#standalone a{color:var(--accent)}
+#standalone :is(video,img){display:block;max-height:48vh;max-width:100%;margin:auto;border-radius:12px}
+</style>
+<noscript><style>.slides,.sampleNav,.switch,.filters,#query,#labPause,#menuToggle,.jobGallery{display:none!important}#job,#mosaic,.jobDescriptions{display:block}.jobDescriptions section{margin:1.6em 0}#profileButton{display:block}header nav{position:static;display:flex}header nav a:not(#profileButton){display:none}</style></noscript>
+</head>
+<body>
+<main id="standalone"><p><a href="/es/">Raidel Ross</a> · <a href="/projects/flying-santa/">English</a></p><h1>Flying Santa</h1><p>Tarkin Studios · Tidart · Web · Servicios de juego</p><img src="/media/flying-santa/portada.webp" alt="Flying Santa"><p>Un juego navideño de distancia en el que los jugadores compiten por su mejor marca.</p><p>Trabajé en el juego web, el servidor que registra las puntuaciones y la clasificación. Esta mecánica sirvió de base para Ultimate Distance Challenge!</p><p><a href="https://www.linkedin.com/in/raidel-ross-rodriguez-4436b1132/">Contactar por LinkedIn</a></p></main>
+<template id="shell">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></symbol>
+</defs></svg>
+<div class="progress" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<a href="#inicio" class="logo" aria-label="Raidel Ross, inicio" data-aria-label="Raidel Ross, inicio"><svg viewBox="0 0 84 42" aria-hidden="true"><path d="M1 39 7 15h22l1-5H8l2-8h32l-5 20H26l9 17H24l-8-16h-2l-4 16Z"/><path fill="var(--accent)" d="m41 39 6-24h22l1-5H48l2-8h32l-5 20H66l9 17H64l-8-16h-2l-4 16Z"/></svg></a>
+<nav id="navigation" aria-label="Principal" data-aria-label="Principal"><a href="#experiencia"><span data-copy="Experiencia">Experiencia</span></a><a href="#lab">Lab</a><a href="#proyectos"><span data-copy="Proyectos">Proyectos</span></a><a id="profileButton" data-detail href="/es/perfil/"><span data-copy="Sobre mí">Sobre mí</span></a></nav>
+<div class="headerActions row">
+<div class="languages" role="group" aria-label="Idioma" data-aria-label="Idioma"><a lang="en" href="/projects/flying-santa/" data-lang="en" aria-label="English" aria-current="false">EN</a><a lang="es" href="/es/proyectos/flying-santa/" data-lang="es" aria-label="Español" aria-current="page">ES</a></div>
+<a class="outline" href="#contacto"><span data-copy="Contacto">Contacto</span> <svg><use href="#out"/></svg></a>
+<button id="menuToggle" aria-label="Menú" data-aria-label="Menú" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</div>
+</header>
+<main id="inicio">
+<section class="hero" aria-labelledby="nombre">
+<div class="intro">
+<div class="local"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span data-copy="Madrid, España">Madrid, España</span></div>
+<h1 id="nombre">Raidel Ross<span>.</span></h1>
+<p class="role"><span data-copy="Ingeniero de software sénior">Ingeniero de software sénior</span></p>
+<p class="bio"><span data-copy="Desarrollo aplicaciones web, servicios backend y herramientas 3D. También diseño videojuegos y la infraestructura que los conecta.">Desarrollo aplicaciones web, servicios backend y herramientas 3D. También diseño videojuegos y la infraestructura que los conecta.</span></p>
+<div class="actions row"><a class="cta" href="#proyectos"><span data-copy="Ver proyectos">Ver proyectos</span> <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="plain" href="#experiencia"><span data-copy="Mi trayectoria">Mi trayectoria</span> <svg><use href="#next"/></svg></a></div>
+</div>
+<div class="showcase" role="group" aria-label="Vídeos de proyectos" data-aria-label="Vídeos de proyectos">
+<div class="heroPlayer"><a id="openHero" data-detail href="/es/proyectos/rolling-adventure/"><video id="shot" autoplay muted playsinline src="/media/clips/rolling-adventure.mp4" preload="none" poster="/media/clips/rolling-adventure.webp" data-preview="rolling-adventure" aria-hidden="true"></video></a></div>
+<div class="fig row">
+<a id="caseHero" data-detail href="/es/proyectos/rolling-adventure/"></a>
+<div class="slides row"><span class="shots"></span><button class="round playback" id="heroPause" aria-label="Pausar portada" data-aria-label="Pausar portada"></button><button class="round" id="back" aria-label="Área anterior" data-aria-label="Área anterior"><svg><use href="#prev"/></svg></button><button class="round" id="forward" aria-label="Área siguiente" data-aria-label="Área siguiente"><svg><use href="#next"/></svg></button></div>
+</div></div></section>
+<section id="experiencia" aria-labelledby="expTitle">
+<div class="sectionHead row"><h2 id="expTitle"><span data-copy="Experiencia">Experiencia</span></h2><div class="employers" role="group" aria-label="Etapas profesionales" data-aria-label="Etapas profesionales"></div></div>
+<div id="job">
+  <div class="jobDescriptions"></div>
+  <div class="jobGallery">
+    <div class="samplePages"></div>
+    <div class="sampleNav slides row">
+      <span id="samplesCount"></span>
+      <button id="samplesPause" class="round playback"></button>
+      <button id="samplesPrev" class="round" data-aria-label="Anterior en Experiencia" aria-label="Anterior en Experiencia"><svg><use href="#prev"/></svg></button>
+      <button id="samplesNext" class="round" data-aria-label="Siguiente en Experiencia" aria-label="Siguiente en Experiencia"><svg><use href="#next"/></svg></button>
+    </div>
+  </div>
+</div>
+</section>
+<section id="lab" aria-labelledby="labTitle">
+<div class="row sectionHead"><div class="row labHeading"><h2 id="labTitle">Lab<span>.</span></h2><p><span data-copy="Estudios y prototipos">Estudios y prototipos</span></p></div>
+<button class="row outline playback" id="labPause"><span data-copy="Pausar vídeos">Pausar vídeos</span></button>
+</div>
+<div id="mosaic"></div>
+</section>
+<section id="proyectos" aria-labelledby="workTitle">
+<div class="sectionHead row"><h2 id="workTitle"><span data-copy="Todos los proyectos">Todos los proyectos</span> <span id="total"></span></h2>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Buscar proyectos" data-aria-label="Buscar proyectos" placeholder="Proyecto o tecnología" data-placeholder="Proyecto o tecnología" autocomplete="off"></label>
+</div>
+<div class="filters" role="group" aria-label="Filtrar proyectos" data-aria-label="Filtrar proyectos"></div>
+<div id="scope" hidden></div>
+<div class="directory" id="grid" aria-live="polite"></div>
+</section>
+<section id="contacto" class="row" aria-labelledby="contactTitle">
+<div><div class="local"><span data-copy="Contacto · Madrid, España">Contacto · Madrid, España</span></div><h2 id="contactTitle"><span data-copy="Hablemos">Hablemos</span><span>.</span></h2></div>
+<a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/raidel-ross-rodriguez-4436b1132/"><span data-copy="Contactar por LinkedIn">Contactar por LinkedIn</span> <svg><use href="#out"/></svg></a>
+</section></main>
+<footer class="row"><span>Raidel Ross Rodríguez</span><a class="row" href="#inicio"><span data-copy="Volver arriba ↑">Volver arriba ↑</span></a></footer>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="closeBar"><button class="round close" aria-label="Cerrar ficha" data-aria-label="Cerrar ficha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="body"></div></dialog>
+
+</template>
+</body>
+</html>

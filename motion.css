@@ -14,9 +14,9 @@ nav a[aria-current],nav a:hover,nav button:hover,.headerActions a[aria-current]{
 nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 .headerActions{gap:20px}
 .languages{display:flex;gap:1px;background:#1a2023;border-radius:99px;border:1px solid #ffffff12;padding:3px}
-.languages button{font:600 12px Space,Arial,sans-serif;letter-spacing:.04em;border-radius:40px;padding:7px 10px;color:#aab4ba}
-.languages button[aria-pressed=true]{color:var(--accent);background:#283938;box-shadow:0 1px 5px #0001}
-.languages button:hover{color:white}
+.languages a{font:600 12px Space,Arial,sans-serif;letter-spacing:.04em;border-radius:40px;padding:7px 10px;color:#aab4ba}
+.languages a[aria-current=page]{color:var(--accent);background:#283938;box-shadow:0 1px 5px #0001}
+.languages a:hover{color:white}
 .headerActions .outline{padding:10px 17px}
 #menuToggle{display:none}
 #contacto h2 [data-copy]{color:inherit}
@@ -89,7 +89,7 @@ dialog[open] .details{animation:lift .35s .11s backwards}
 .player video,.stage img{animation:veil .32s ease}
 @media(min-width:791px) and (max-width:980px){
  nav{gap:15px;font-size:14px}.headerActions{gap:12px}.headerActions .outline{padding:9px 13px;font-size:14px}
- .languages button{padding:6px 8px}header{margin-inline:-10px;padding-inline:12px}
+ .languages a{padding:6px 8px}header{margin-inline:-10px;padding-inline:12px}
  #caseHero span{font-size:12px}#caseHero b{font-size:16px}
 }
 @media(max-width:900px){
@@ -117,7 +117,7 @@ dialog[open] .details{animation:lift .35s .11s backwards}
  header{margin-inline:-8px;gap:4px;padding-inline:9px}
  .headerActions{gap:9px}
  .headerActions .outline{font-size:13px;gap:5px;padding:8px 11px}
- .languages button{padding:6px 8px;font-size:11.5px}
+ .languages a{padding:6px 8px;font-size:11.5px}
  .logo svg{width:43px}
  #caseHero span{font-size:11px}
  #caseHero b{font-size:15px}
@@ -127,6 +127,6 @@ dialog[open] .details{animation:lift .35s .11s backwards}
 @media(max-width:360px){
  .headerActions{gap:6px}.headerActions .outline svg{display:none}
  .headerActions .outline{padding:8px}
- .logo svg{width:37px}.languages button{padding:6px}
+ .logo svg{width:37px}.languages a{padding:6px}
  .slides{gap:3px}#caseHero span{font-size:10px}
 }

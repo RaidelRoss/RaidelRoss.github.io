@@ -34,3 +34,31 @@ const localTrailers = new Set([
   'UQPv1Tkr8nA', 'V40C1Sq6vJQ', 'DvfY0IKZ5zE', 'pOLQd-UN_QE', 'KtUwF-gCHNM', 'tYo9YbJoiQ8',
   'UAnlwJIpgco', 'VCCDd5rd0e4'
 ]);
+
+// First addition of each published cut to GitHub Pages.
+const videoDates={
+  "gelatin-lab": "2026-12-17T11:43:05+01:00",
+  "blender": "2026-12-16T21:35:03+01:00",
+  "arroyo": "2026-12-16T22:33:40+01:00",
+  "fravity": "2026-12-16T21:35:03+01:00",
+  "soldier": "2026-12-16T21:35:03+01:00",
+  "stumble-cars": "2026-12-16T21:35:03+01:00",
+  "rumble-racers": "2026-12-16T21:35:03+01:00",
+  "rumble-city": "2026-12-16T21:35:03+01:00",
+  "arrow-path": "2026-12-16T21:35:03+01:00",
+  "rock-block-saga": "2026-12-16T21:35:03+01:00",
+  "mahjong-triple-zen": "2026-12-16T21:35:03+01:00",
+  "word-quest": "2026-12-16T21:35:03+01:00",
+  "fruit-match-fusion": "2026-12-16T21:35:03+01:00",
+  "triple-solitaire-fusion": "2026-12-16T21:35:03+01:00",
+  "relax-tap-puzzle": "2026-12-16T21:35:03+01:00",
+  "word-search": "2026-12-16T21:35:03+01:00",
+  "rolling-level": "2026-12-16T21:35:03+01:00",
+  "rolling-adventure": "2026-12-16T21:35:03+01:00",
+  "avance": "2026-12-15T18:25:48+01:00",
+  "coliseum-spot": "2026-12-16T21:35:03+01:00",
+  "coliseum-android": "2026-12-16T21:35:03+01:00",
+  "motor-blaze": "2026-12-16T21:35:03+01:00",
+  "numeric-chaos": "2026-12-16T21:35:03+01:00",
+  "just-move-it": "2026-12-16T21:35:03+01:00"
+};

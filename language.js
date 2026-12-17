@@ -1,8 +1,6 @@
 'use strict';
 const languageKey = 'raidelross.language';
-let lang = 'en';
-try { if (localStorage.getItem(languageKey)==='es') lang='es'; } catch {}
-document.documentElement.lang=lang;
+let lang = document.documentElement.lang;
 const english={
   "Raidel Ross · Ingeniería de software": "Raidel Ross · Software Engineering",
   "Raidel Ross, inicio": "Raidel Ross, home",
@@ -75,8 +73,8 @@ const english={
   "Vídeos de terceros publicados por Canal Habana y Javier Cordovés.": "Third-party videos by Canal Habana and Javier Cordovés.",
   "Analítica de producto": "Product Analytics",
   "Herramienta interna": "Internal tool",
-  "Independiente": "Independent",
-  "Juego independiente": "Independent game",
+  "Proyecto propio": "Personal project",
+  "Juego propio": "Personal game project",
   "Unity · C# · PC y consola": "Unity · C# · PC and console",
   "Unity · C# · Android y escritorio": "Unity · C# · Android and desktop",
   "Unity · Móvil": "Unity · Mobile",
@@ -103,7 +101,7 @@ const english={
   "Ingeniero de software": "Software Engineer",
   "Cofundador y desarrollador": "Co-founder and developer",
   "Desarrollador y líder técnico": "Developer and technical lead",
-  "Desarrollo independiente": "Independent development",
+  "Proyectos personales": "Personal work",
   "2022 — Actualidad": "2022 — Present",
   "Bote": "Paper Boat",
   "Blender · Render 3D": "Blender · 3D render",
@@ -199,7 +197,7 @@ const englishProjects={
   "motor-blaze": [
     "Multiplayer · Adventure",
     "Players can race on illuminated tracks or tackle the levels solo.",
-    "I developed multiplayer and a single-player adventure with 18 levels. This was one of my early independent games."
+    "I developed multiplayer and a single-player adventure with 18 levels. It was one of my first personal game projects."
   ],
   "arrow-path": [
     "Level generation",
@@ -272,12 +270,14 @@ const say = (es,en) => lang==='es'?es:en;
 let projects, jobs, studies;
 function translate() {
   document.documentElement.lang=lang;
-  document.title=t('Raidel Ross · Ingeniería de software');
+  localizeData();
   document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=t(n.dataset.copy));
   for (const attr of ['aria-label','placeholder','alt']) {
     document.querySelectorAll('[data-'+attr+']').forEach(n=>n.setAttribute(attr,t(n.getAttribute('data-'+attr))));
   }
-  document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));
+  document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-current',n.dataset.lang===lang?'page':'false'));
+}
+function localizeData(){
   projects=sourceProjects.map(p=>{
     if(lang==='es')return p;
     const [skill,desc,role,flow]=englishProjects[p.id];
