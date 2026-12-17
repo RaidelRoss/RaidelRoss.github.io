@@ -36,14 +36,75 @@ function playbackLabel(button,on,name){
   button.innerHTML=icon(on?'pause':'play')+(name==='vídeos'?t(on?'Pausar vídeos':'Reproducir'):'');
   button.setAttribute('aria-label',t((on?'Pausar ':'Reproducir ')+name));
 }
+// Keep playback intent separate from a browser refusing the request.
+const blocked=new Set();
+const attempts=new WeakMap();
+let reuseHero=false;
+function updatePlayback(){
+  const heroBlocked=blocked.has($('#shot'));
+  const labPlaying=labOn&&!(heroVisible&&heroOn)&&
+    (!seenClips.size||[...seenClips].some(v=>!blocked.has(v)));
+  playbackLabel($('#heroPause'),heroOn&&!heroBlocked,'portada');
+  playbackLabel($('#labPause'),labPlaying,'vídeos');
+  for(const video of blocked){
+    const box=video.closest('.heroPlayer,.study');
+    let button=box.querySelector('.previewPlay');
+    if(!button){
+      button=document.createElement('button');
+      button.className='previewPlay';
+      button.innerHTML=icon('play');
+      button.onclick=retryBlocked;
+      box.append(button);
+    }
+    const name=box.querySelector('h3')?.textContent||$('#caseHero b').textContent.trim();
+    button.setAttribute('aria-label',say('Reproducir ','Play ')+name);
+  }
+}
+function clearBlocked(video){
+  if(!blocked.delete(video))return;
+  video.closest('.heroPlayer,.study')?.querySelector('.previewPlay')?.remove();
+  updatePlayback();
+}
 function playClip(v,on){
   if(!v)return;
-  if(!on){v.pause();return}
-  if(v.dataset.preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
+  const preview=!!v.dataset.preview;
+  if(!on){
+    attempts.delete(v);
+    v.autoplay=false;
+    v.pause();
+    clearBlocked(v);
+    return;
+  }
+  if(blocked.has(v)||attempts.has(v))return;
+  v.defaultMuted=true;
   v.muted=true;
-  if(v.paused)v.play().catch(()=>{});
+  v.playsInline=true;
+  v.autoplay=true;
+  if(preview&&!v.hasAttribute('src'))v.src='media/clips/'+v.dataset.preview+'.mp4';
+  if(!v.paused)return;
+  const request=v.play();
+  attempts.set(v,request);
+  request.then(()=>{
+    if(attempts.get(v)===request)attempts.delete(v);
+  },error=>{
+    if(attempts.get(v)!==request)return;
+    attempts.delete(v);
+    // The full player already has native controls. Decode errors use its fallback.
+    if(!preview||!v.isConnected||!v.paused||v.error||v.ended)return;
+    if(error.name==='NotAllowedError'&&v.id==='shot')reuseHero=true;
+    blocked.add(v);
+    updatePlayback();
+  });
 }
-function syncMotion(){
+function retryBlocked(){
+  if(document.hidden||dialog.open)return;
+  // Call play directly inside the gesture, without a timer or an await.
+  for(const video of [...blocked]){
+    clearBlocked(video);
+    playClip(video,true);
+  }
+}
+function syncMotion(immediate=false){
   const live=!document.hidden&&!dialog.open;
   const advance=live&&heroVisible&&heroOn;
   clearTimeout(heroTimer);
@@ -52,11 +113,10 @@ function syncMotion(){
   playClip(clip,advance);
   // Keep the poster carousel usable when the browser blocks playback.
   if(advance)heroTimer=setTimeout(()=>{
-    if(clip.paused || clip.error || clip.readyState<3)moveHero(1);
+    if(!blocked.has(clip)&&(clip.paused||clip.error||clip.readyState<3))moveHero(1);
   },12000);
-  syncLab(live);
-  playbackLabel($('#heroPause'),heroOn,'portada');
-  playbackLabel($('#labPause'),labOn&&!(heroVisible&&heroOn),'vídeos');
+  syncLab(live,immediate===true);
+  updatePlayback();
   if($('#job .samples'))syncSamples();
 }
 let originCard=null;
@@ -69,14 +129,21 @@ function moveHero(step) {
   box.setAttribute('aria-label',say('Ver ','View ')+p.name);
   box.dataset.clip=clip;
   const last=$('#shot');
-  if(last.dataset.preview!==clip){
+  if(last.dataset.preview!==clip&&reuseHero){
+    // Some mobile web views grant playback to a specific video element.
+    playClip(last,false);
+    last.removeAttribute('src');
+    last.dataset.preview=clip;
+    last.poster=posterFor(clip);
+    last.load();
+  }else if(last.dataset.preview!==clip){
     const frame=document.createElement('video');
     frame.muted=true;frame.playsInline=true;frame.preload='none';
     frame.poster=posterFor(clip);
     frame.dataset.preview=clip;
     frame.setAttribute('aria-hidden','true');
     last.onended=null;
-    last.pause();
+    playClip(last,false);
     last.removeAttribute('id');
     last.classList.add('leaving');
     box.append(frame);
@@ -97,47 +164,62 @@ function moveHero(step) {
 enableSwipe($('#openHero'),moveHero);
 $('#back').onclick=()=>moveHero(-1);
 $('#forward').onclick=()=>moveHero(1);
-$('#heroPause').onclick=()=>{heroOn=!heroOn;syncMotion()};
+$('#heroPause').onclick=()=>{
+  if(blocked.has($('#shot')))return retryBlocked();
+  heroOn=!heroOn;
+  syncMotion(true);
+};
 $('#labPause').onclick=()=>{
   const playing=labOn&&!(heroVisible&&heroOn);
+  if(playing&&seenClips.size&&[...seenClips].every(v=>blocked.has(v)))return retryBlocked();
   labOn=!playing;
   if(labOn&&heroVisible)heroOn=false;
-  syncMotion();
+  syncMotion(true);
 };
+function retryOnGesture(event){
+  if(!blocked.size||event.target.closest('button,a,input'))return;
+  retryBlocked();
+}
+document.addEventListener('touchend',retryOnGesture,{passive:true});
+document.addEventListener('click',retryOnGesture);
+document.addEventListener('playing',event=>clearBlocked(event.target),true);
 document.addEventListener('visibilitychange',syncMotion);
+window.addEventListener('pageshow',syncMotion);
 reduce.addEventListener('change',()=>{samplesOn=!reduce.matches;heroOn=labOn=samplesOn&&!saveData;syncMotion()});
 const getStudy=id=>studies.find(s=>s.id===id);
 function buildLab(){
 $('#mosaic').innerHTML=home.lab.map(id=>{
   const s=getStudy(id);
   const visual=s.clip?clipTag(s.clip):'<img loading="lazy" decoding="async" src="media/lab/'+s.image+'" alt="">';
-  return '<a class="study" href="#'+s.id+'" style="--aspect:'+s.ratio+'"><div class="frame">'+visual+
+  return '<div class="study" style="--aspect:'+s.ratio+'"><a href="#'+s.id+'"><div class="frame">'+visual+
     '<span class="expand">'+icon('out')+'</span>'+(s.clip?'':'<span class="artmark">'+t('Captura')+'</span>')+'</div>'+
-    '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a>';
+    '<div class="studyText"><h3>'+s.name+'</h3><span>'+s.tags+'</span></div></a></div>';
 }).join('');
 }
 buildLab();
 const observeHero=new IntersectionObserver(entries=>{
-  heroVisible=entries[0].intersectionRatio>=.3;
+  heroVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.1;
   syncMotion();
-},{threshold:[0,.3]});
+},{threshold:[0,.1]});
 observeHero.observe($('#openHero'));
 // Avoid fetching several MP4s when Lab only peeks into a tall viewport.
 const pendingLab=new Map();
-function syncLab(live=!document.hidden&&!dialog.open){
+function syncLab(live=!document.hidden&&!dialog.open,immediate=false){
   const allowed=live&&labOn&&!(heroVisible&&heroOn);
   for(const video of document.querySelectorAll('#mosaic video')){
     if(!allowed||!seenClips.has(video)){
       clearTimeout(pendingLab.get(video));
       pendingLab.delete(video);
       playClip(video,false);
-    }else if(video.hasAttribute('src')){
+    }else if(immediate||video.hasAttribute('src')){
+      clearTimeout(pendingLab.get(video));
+      pendingLab.delete(video);
       playClip(video,true);
     }else if(!pendingLab.has(video)){
       pendingLab.set(video,setTimeout(()=>{
         pendingLab.delete(video);
         if(!document.hidden&&!dialog.open)playClip(video,true);
-      },450));
+      },180));
     }
   }
 }
@@ -145,11 +227,12 @@ const observeLab=new IntersectionObserver(entries=>{
   for(const entry of entries){
     const video=entry.target;
     if(entry.isIntersecting&&!video.poster)video.poster=posterFor(video.dataset.preview);
-    if(entry.intersectionRatio>=.2)seenClips.add(video);
+    if(entry.isIntersecting&&entry.intersectionRatio>=.1)seenClips.add(video);
     else seenClips.delete(video);
   }
   syncLab();
-},{threshold:[0,.2]});
+  updatePlayback();
+},{threshold:[0,.1]});
 document.querySelectorAll('#mosaic video').forEach(v=>observeLab.observe(v));
 moveHero(0);
 
