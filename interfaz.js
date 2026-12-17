@@ -1,9 +1,4 @@
 'use strict';
-const siteVersion='9.7.5';
-const versionLabel=document.createElement('small');
-versionLabel.className='version';
-versionLabel.textContent='v'+siteVersion;
-document.querySelector('footer > span').append(versionLabel);
 translate();
 const $ = selector => document.querySelector(selector);
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
@@ -88,15 +83,6 @@ function cancelStart(video){
   clearTimeout(nativeStarts.get(video));
   nativeStarts.delete(video);
 }
-const diagnostics=new URLSearchParams(location.search).has('autoplay');
-const playbackLog=new Map();
-function reportPlayback(video,state){
-  if(!diagnostics)return;
-  playbackLog.set(video.dataset.preview,state);
-  versionLabel.style.whiteSpace='pre-line';
-  versionLabel.textContent=['v'+siteVersion,'Last playback attempts',
-    ...Array.from(playbackLog,([id,status])=>id+' '+status)].join('\n');
-}
 let reuseHero=false;
 function updatePlayback(){
   const heroBlocked=blocked.has($('#shot'));
@@ -149,7 +135,6 @@ function playClip(v,on,gesture=false,fallback=false){
   // Let the browser start fresh previews. Only intervene if autoplay stalls.
   if(v.autoplay){
     if(nativeStarts.has(v))return;
-    reportPlayback(v,'autoplay');
     nativeStarts.set(v,setTimeout(()=>{
       cancelStart(v);
       if(v.isConnected&&v.autoplay&&v.paused&&!v.ended)playClip(v,true,false,true);
@@ -167,7 +152,6 @@ function playClip(v,on,gesture=false,fallback=false){
     // The full player already has native controls. Decode errors use its fallback.
     if(!preview||!v.isConnected||!v.paused||v.error||v.ended)return;
     if(error.name==='NotAllowedError'&&v.id==='shot')reuseHero=true;
-    reportPlayback(v,error.name);
     blocked.add(v);
     updatePlayback();
   });
@@ -226,7 +210,6 @@ function moveHero(step) {
     setTimeout(removeOld,720);
   }
   if(!$('#shot').paused&&$('#shot').readyState>=3)markPlaying($('#shot'));
-  else if(!heroOn)reportPlayback($('#shot'),'disabled');
   $('#shot').onended=syncMotion;
   $('#caseHero').innerHTML='<b>'+p.name+' '+icon('out')+'</b><span>'+t(area)+'</span>';
   $('.shots').textContent=count(slide,home.hero.length);
@@ -278,7 +261,6 @@ function markPlaying(video){
   if(!video.dataset.preview)return;
   cancelStart(video);
   video.classList.add('hasFrames');
-  reportPlayback(video,'playing');
   clearBlocked(video);
 }
 document.addEventListener('playing',event=>markPlaying(event.target),true);
